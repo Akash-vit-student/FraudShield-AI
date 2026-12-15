@@ -137,7 +137,9 @@ Test the Generative AI module:
 - [x] Exploratory data analysis
 - [x] Data visualization
 - [x] EDA report generation
-- [ ] Data preprocessing
+- [x] Data preprocessing
+- [x] Chronological dataset splitting
+- [x] Dataset validation
 - [ ] Feature engineering
 - [ ] Machine learning model training
 - [ ] Model evaluation
@@ -180,3 +182,17 @@ visualizations are available below:
 [View EDA Report](reports/EDA_Report.md)
 
 ![Fraud Rate Analysis](reports/figures/04_fraud_rate.png)
+## Data Preprocessing
+
+The PaySim dataset was processed and divided into
+chronological training, validation, and testing datasets.
+
+| Dataset | Transactions |
+|---|---:|
+| Training | 4,463,587 |
+| Validation | 980,416 |
+| Testing | 918,617 |
+
+All datasets successfully passed validation.
+
+[View Preprocessing Report](reports/Preprocessing_Report.md)
