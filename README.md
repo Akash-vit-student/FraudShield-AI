@@ -1,0 +1,182 @@
+# FraudShield AI 2.0
+
+## Real-Time Payment Fraud & Risk Engine with Generative AI
+
+FraudShield AI is a hybrid artificial intelligence project designed
+to detect suspicious payment transactions using Machine Learning,
+Explainable AI, and Generative AI.
+
+The system aims to analyse incoming transactions, calculate fraud
+risk scores, recommend transaction decisions, and generate
+human-readable fraud investigation reports.
+
+## Project Objectives
+
+- Detect potentially fraudulent payment transactions.
+- Compare multiple machine learning classification models.
+- Handle highly imbalanced financial datasets.
+- Calculate transaction-level fraud risk scores.
+- Recommend approve, review, or block decisions.
+- Explain model predictions using SHAP.
+- Generate investigation reports using Google Gemini.
+- Provide an interactive real-time analytics dashboard.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| Data Processing | Pandas, NumPy |
+| Machine Learning | Scikit-learn, XGBoost |
+| Imbalanced Learning | Imbalanced-learn |
+| Explainable AI | SHAP |
+| Generative AI | Google Gemini API |
+| Backend | FastAPI |
+| Frontend | Streamlit |
+| Database | SQLite |
+| Visualization | Plotly, Matplotlib, Seaborn |
+| Testing | Pytest |
+| Version Control | Git, GitHub |
+| Model Training | Google Colab |
+| Planned Deployment | Streamlit Community Cloud |
+
+## Proposed Architecture
+
+Payment Transaction Simulator
+        |
+        v
+Data Preprocessing
+        |
+        v
+Feature Engineering
+        |
+        v
+Machine Learning Model
+        |
+        v
+Risk Scoring Engine
+        |
+        v
+Approve / Review / Block
+        |
+        v
+SHAP Explainability
+        |
+        v
+Gemini AI Fraud Analyst
+        |
+        v
+Interactive Analytics Dashboard
+
+## Planned Machine Learning Models
+
+- Logistic Regression
+- Random Forest
+- XGBoost
+
+## Planned Evaluation Metrics
+
+- Precision
+- Recall
+- F1-Score
+- ROC-AUC
+- PR-AUC
+- Confusion Matrix
+- False Positive Rate
+- Inference Latency
+
+## Project Structure
+
+    FraudShield-AI/
+    |-- data/
+    |-- notebooks/
+    |-- models/
+    |-- src/
+    |-- api/
+    |-- database/
+    |-- tests/
+    |-- reports/
+    |-- assets/
+    |-- .streamlit/
+    |-- .github/
+    |-- app.py
+    |-- requirements.txt
+    |-- .env.example
+    |-- .gitignore
+    |-- README.md
+
+## Local Setup
+
+Create a virtual environment:
+
+    python -m venv .venv
+
+Activate the environment on Windows CMD:
+
+    .venv\Scripts\activate.bat
+
+Install dependencies:
+
+    python -m pip install -r requirements.txt
+
+Create a .env file using .env.example as a reference.
+Add your own Gemini API key.
+
+Test the Generative AI module:
+
+    python -m src.llm_analyst
+
+## Development Status
+
+- [x] Project environment setup
+- [x] Python dependency installation
+- [x] Project folder structure
+- [x] Gemini API integration
+- [x] Initial Generative AI testing
+- [x] Dataset collection
+- [x] Exploratory data analysis
+- [x] Data visualization
+- [x] EDA report generation
+- [ ] Data preprocessing
+- [ ] Feature engineering
+- [ ] Machine learning model training
+- [ ] Model evaluation
+- [ ] Risk scoring engine
+- [ ] SHAP integration
+- [ ] FastAPI backend
+- [ ] Streamlit dashboard
+- [ ] Automated testing
+- [ ] Live deployment
+
+## Security and Privacy
+
+API keys are stored using environment variables.
+Sensitive files are excluded from version control.
+
+Only synthetic or publicly available transaction data will be used.
+The Generative AI component provides explanations and does not
+control transaction decisions.
+
+## Disclaimer
+
+This project is developed for educational, research, and portfolio
+purposes. It is not intended for production banking operations
+or actual financial transaction authorization.
+
+## Author
+
+Akash K
+
+Integrated M.Tech in Software Engineering
+VIT University, Vellore
+## Exploratory Data Analysis
+
+The PaySim dataset contains 6,362,620 transactions,
+including 8,213 fraudulent transactions.
+
+The complete exploratory data analysis report and
+visualizations are available below:
+
+[View EDA Report](reports/EDA_Report.md)
+
+![Fraud Rate Analysis](reports/figures/04_fraud_rate.png)
