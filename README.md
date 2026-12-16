@@ -217,3 +217,42 @@ and one-hot encoding.
 | Unit test success rate | 100% |
 
 [View Feature Engineering Report](reports/Feature_Engineering_Report.md)
+## Machine Learning Model Performance
+
+### Model 1 - Logistic Regression
+
+| Metric | Validation Result |
+|---|---:|
+| Accuracy | 99.999898% |
+| Precision | 99.823009% |
+| Recall | 100% |
+| F1-Score | 99.911426% |
+| ROC-AUC | 0.9999999982 |
+| Average Precision | 0.9999968619 |
+| Fraud Cases Detected | 564/564 |
+| False Positives | 1 |
+| Local Model Verification | Passed |
+
+Optimized threshold: 0.9975366087154931
+
+The model was trained using Google Colab and
+successfully verified in the local environment.
+
+These results represent synthetic validation data.
+Independent test evaluation and model comparison
+are pending.
+
+[View Logistic Regression Report](reports/Logistic_Regression_Report.md)
+
+### Model Development Status
+
+- [x] Logistic Regression training
+- [x] Logistic Regression threshold optimization
+- [x] Logistic Regression performance visualization
+- [x] Logistic Regression model saving
+- [x] Local model verification
+- [ ] Random Forest training
+- [ ] XGBoost training
+- [ ] Feature ablation experiments
+- [ ] Final model selection
+- [ ] Independent test evaluation
