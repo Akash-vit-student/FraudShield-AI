@@ -140,7 +140,11 @@ Test the Generative AI module:
 - [x] Data preprocessing
 - [x] Chronological dataset splitting
 - [x] Dataset validation
-- [ ] Feature engineering
+- [x] Feature engineering
+- [x] Transaction type encoding
+- [x] Numerical feature transformation
+- [x] Feature engineering unit testing
+- [ ] Machine learning model training
 - [ ] Machine learning model training
 - [ ] Model evaluation
 - [ ] Risk scoring engine
@@ -196,3 +200,20 @@ chronological training, validation, and testing datasets.
 All datasets successfully passed validation.
 
 [View Preprocessing Report](reports/Preprocessing_Report.md)
+## Feature Engineering
+
+The PaySim dataset was transformed into 16 machine
+learning input features using numerical transformations,
+balance-based indicators, simulated time features,
+and one-hot encoding.
+
+| Metric | Result |
+|---|---:|
+| Transactions processed | 6,362,620 |
+| Input features | 16 |
+| Missing values | 0 |
+| Infinite values | 0 |
+| Unit tests passed | 15/15 |
+| Unit test success rate | 100% |
+
+[View Feature Engineering Report](reports/Feature_Engineering_Report.md)
