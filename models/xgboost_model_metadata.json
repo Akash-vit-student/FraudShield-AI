@@ -1,0 +1,368 @@
+{
+    "project_name": "FraudShield AI 2.0",
+    "model_name": "XGBoost",
+    "algorithm": "XGBClassifier",
+    "model_version": "1.0.0",
+    "created_at_utc": "2026-12-25T18:35:52.360655+00:00",
+    "model_file": "xgboost_model.ubj",
+    "model_format": "UBJSON",
+    "model_size_bytes": 59769,
+    "model_sha256": "2050dda95bbf6488f9b0e15b694918df1a04a9869db45f2f433b9bf132cd50bd",
+    "number_of_features": 16,
+    "feature_columns": [
+        "amount",
+        "oldbalanceOrg",
+        "amount_balance_ratio",
+        "expected_balance",
+        "balance_depletion",
+        "insufficient_balance",
+        "zero_balance",
+        "log_amount",
+        "log_balance",
+        "transaction_hour",
+        "is_night",
+        "type_CASH_IN",
+        "type_CASH_OUT",
+        "type_DEBIT",
+        "type_PAYMENT",
+        "type_TRANSFER"
+    ],
+    "target_column": "isFraud",
+    "class_mapping": {
+        "0": "Legitimate",
+        "1": "Fraud"
+    },
+    "default_threshold": 0.5,
+    "optimized_threshold": 0.548647403717041,
+    "threshold_selection_metric": "F1-score",
+    "classification_rule": "Fraud if model score >= optimized_threshold",
+    "model_scores_calibrated": false,
+    "feature_scaling_required": false,
+    "training_device": "CPU",
+    "class_imbalance_handling": {
+        "method": "scale_pos_weight",
+        "scale_pos_weight": 1224.250343123799
+    },
+    "boosting_information": {
+        "maximum_boosting_rounds": 300,
+        "total_saved_boosting_rounds": 22,
+        "best_iteration": 1,
+        "best_boosting_rounds": 2,
+        "best_validation_aucpr": 1.0,
+        "early_stopping_rounds": 20,
+        "prediction_iteration_range": [
+            0,
+            2
+        ]
+    },
+    "model_parameters": {
+        "objective": "binary:logistic",
+        "base_score": null,
+        "booster": null,
+        "callbacks": null,
+        "colsample_bylevel": null,
+        "colsample_bynode": null,
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "early_stopping_rounds": 20,
+        "enable_categorical": true,
+        "eval_metric": "aucpr",
+        "feature_types": null,
+        "feature_weights": null,
+        "gamma": 0,
+        "grow_policy": null,
+        "importance_type": null,
+        "interaction_constraints": null,
+        "learning_rate": 0.05,
+        "max_bin": 256,
+        "max_cat_threshold": null,
+        "max_cat_to_onehot": null,
+        "max_delta_step": null,
+        "max_depth": 6,
+        "max_leaves": null,
+        "min_child_weight": 5,
+        "missing": null,
+        "monotone_constraints": null,
+        "multi_strategy": null,
+        "n_estimators": 300,
+        "n_jobs": 2,
+        "num_parallel_tree": null,
+        "random_state": 42,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "sampling_method": null,
+        "scale_pos_weight": 1224.250343123799,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "validate_parameters": null,
+        "verbosity": 1
+    },
+    "dataset_information": {
+        "dataset_name": "PaySim",
+        "dataset_type": "Synthetic financial transactions",
+        "split_method": "Chronological",
+        "training_transactions": 4463587,
+        "training_legitimate": 4459944,
+        "training_fraud": 3643,
+        "validation_transactions": 980416,
+        "validation_legitimate": 979852,
+        "validation_fraud": 564,
+        "test_dataset_used": false
+    },
+    "default_validation_metrics": {
+        "accuracy": 0.9999816404465044,
+        "precision": 0.9690721649484536,
+        "recall": 1.0,
+        "f1_score": 0.9842931937172775,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "false_positive_rate": 1.8370121201977442e-05
+    },
+    "validation_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "false_positive_rate": 0.0
+    },
+    "default_confusion_matrix": {
+        "true_negatives": 979834,
+        "false_positives": 18,
+        "false_negatives": 0,
+        "true_positives": 564
+    },
+    "confusion_matrix": {
+        "true_negatives": 979852,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "true_positives": 564
+    },
+    "score_separation": {
+        "maximum_legitimate_score": 0.5428715348243713,
+        "minimum_fraud_score": 0.548647403717041,
+        "score_separation_gap": 0.005775868892669678
+    },
+    "feature_importance_method": "Normalized average gain from best boosting rounds",
+    "feature_importance": [
+        {
+            "Rank": 1,
+            "Feature": "balance_depletion",
+            "Gain": 3720500.75,
+            "Weight": 1.0,
+            "Cover": 1766342.0,
+            "Importance": 0.6266844904174803,
+            "Importance_Percentage": 62.66844904174803
+        },
+        {
+            "Rank": 2,
+            "Feature": "expected_balance",
+            "Gain": 898430.0,
+            "Weight": 4.0,
+            "Cover": 309646.75,
+            "Importance": 0.15133235673337167,
+            "Importance_Percentage": 15.133235673337166
+        },
+        {
+            "Rank": 3,
+            "Feature": "insufficient_balance",
+            "Gain": 819231.75,
+            "Weight": 3.0,
+            "Cover": 651609.8125,
+            "Importance": 0.13799213231782592,
+            "Importance_Percentage": 13.799213231782591
+        },
+        {
+            "Rank": 4,
+            "Feature": "amount_balance_ratio",
+            "Gain": 466717.90625,
+            "Weight": 7.0,
+            "Cover": 410650.03125,
+            "Importance": 0.07861438362752503,
+            "Importance_Percentage": 7.861438362752502
+        },
+        {
+            "Rank": 5,
+            "Feature": "amount",
+            "Gain": 22425.25390625,
+            "Weight": 15.0,
+            "Cover": 139466.09375,
+            "Importance": 0.003777329924398185,
+            "Importance_Percentage": 0.3777329924398185
+        },
+        {
+            "Rank": 6,
+            "Feature": "oldbalanceOrg",
+            "Gain": 3185.6376953125,
+            "Weight": 9.0,
+            "Cover": 73986.46875,
+            "Importance": 0.000536591676736426,
+            "Importance_Percentage": 0.0536591676736426
+        },
+        {
+            "Rank": 7,
+            "Feature": "type_CASH_OUT",
+            "Gain": 1804.364990234375,
+            "Weight": 2.0,
+            "Cover": 343025.25,
+            "Importance": 0.0003039288607675112,
+            "Importance_Percentage": 0.03039288607675112
+        },
+        {
+            "Rank": 8,
+            "Feature": "log_balance",
+            "Gain": 1797.2265625,
+            "Weight": 1.0,
+            "Cover": 26933.66015625,
+            "Importance": 0.0003027264575837197,
+            "Importance_Percentage": 0.030272645758371967
+        },
+        {
+            "Rank": 9,
+            "Feature": "transaction_hour",
+            "Gain": 1115.798828125,
+            "Weight": 9.0,
+            "Cover": 225684.25,
+            "Importance": 0.000187946157519774,
+            "Importance_Percentage": 0.0187946157519774
+        },
+        {
+            "Rank": 10,
+            "Feature": "type_TRANSFER",
+            "Gain": 942.2265625,
+            "Weight": 1.0,
+            "Cover": 19397.388671875,
+            "Importance": 0.00015870948908641575,
+            "Importance_Percentage": 0.015870948908641574
+        },
+        {
+            "Rank": 11,
+            "Feature": "type_CASH_IN",
+            "Gain": 353.76171875,
+            "Weight": 1.0,
+            "Cover": 11980.94140625,
+            "Importance": 5.958794187692496e-05,
+            "Importance_Percentage": 0.005958794187692496
+        },
+        {
+            "Rank": 12,
+            "Feature": "type_PAYMENT",
+            "Gain": 295.75,
+            "Weight": 1.0,
+            "Cover": 883933.0,
+            "Importance": 4.981639582816098e-05,
+            "Importance_Percentage": 0.004981639582816098
+        },
+        {
+            "Rank": 13,
+            "Feature": "log_amount",
+            "Gain": 0.0,
+            "Weight": 0.0,
+            "Cover": 0.0,
+            "Importance": 0.0,
+            "Importance_Percentage": 0.0
+        },
+        {
+            "Rank": 14,
+            "Feature": "zero_balance",
+            "Gain": 0.0,
+            "Weight": 0.0,
+            "Cover": 0.0,
+            "Importance": 0.0,
+            "Importance_Percentage": 0.0
+        },
+        {
+            "Rank": 15,
+            "Feature": "is_night",
+            "Gain": 0.0,
+            "Weight": 0.0,
+            "Cover": 0.0,
+            "Importance": 0.0,
+            "Importance_Percentage": 0.0
+        },
+        {
+            "Rank": 16,
+            "Feature": "type_DEBIT",
+            "Gain": 0.0,
+            "Weight": 0.0,
+            "Cover": 0.0,
+            "Importance": 0.0,
+            "Importance_Percentage": 0.0
+        }
+    ],
+    "top_five_features": [
+        {
+            "Rank": 1,
+            "Feature": "balance_depletion",
+            "Gain": 3720500.75,
+            "Weight": 1.0,
+            "Cover": 1766342.0,
+            "Importance": 0.6266844904174803,
+            "Importance_Percentage": 62.66844904174803
+        },
+        {
+            "Rank": 2,
+            "Feature": "expected_balance",
+            "Gain": 898430.0,
+            "Weight": 4.0,
+            "Cover": 309646.75,
+            "Importance": 0.15133235673337167,
+            "Importance_Percentage": 15.133235673337166
+        },
+        {
+            "Rank": 3,
+            "Feature": "insufficient_balance",
+            "Gain": 819231.75,
+            "Weight": 3.0,
+            "Cover": 651609.8125,
+            "Importance": 0.13799213231782592,
+            "Importance_Percentage": 13.799213231782591
+        },
+        {
+            "Rank": 4,
+            "Feature": "amount_balance_ratio",
+            "Gain": 466717.90625,
+            "Weight": 7.0,
+            "Cover": 410650.03125,
+            "Importance": 0.07861438362752503,
+            "Importance_Percentage": 7.861438362752502
+        },
+        {
+            "Rank": 5,
+            "Feature": "amount",
+            "Gain": 22425.25390625,
+            "Weight": 15.0,
+            "Cover": 139466.09375,
+            "Importance": 0.003777329924398185,
+            "Importance_Percentage": 0.3777329924398185
+        }
+    ],
+    "environment": {
+        "python": "3.13.18",
+        "scikit_learn": "1.6.1",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "scipy": "1.16.3",
+        "xgboost": "3.4.1",
+        "joblib": "1.6.0"
+    },
+    "model_verification": {
+        "model_saved": true,
+        "model_reloaded": true,
+        "prediction_verification_passed": true,
+        "performance_verification_passed": true,
+        "maximum_prediction_difference": 0.0,
+        "retraining_required_for_reload": false
+    },
+    "test_dataset_used": false,
+    "production_ready": false,
+    "limitations": [
+        "Trained on synthetic PaySim transactions.",
+        "Validation performance is not independent test performance.",
+        "Model scores are not calibrated fraud probabilities.",
+        "Threshold was selected using validation F1-score.",
+        "Potential synthetic dataset shortcuts require investigation.",
+        "Real-world financial performance is not established."
+    ]
+}
