@@ -1,0 +1,79 @@
+{
+    "project": "FraudShield AI 2.0",
+    "audit_type": "Feature lineage audit",
+    "feature_column_audit": {
+        "feature_count": 16,
+        "forbidden_features_found": [],
+        "feature_columns": [
+            "amount",
+            "oldbalanceOrg",
+            "amount_balance_ratio",
+            "expected_balance",
+            "balance_depletion",
+            "insufficient_balance",
+            "zero_balance",
+            "log_amount",
+            "log_balance",
+            "transaction_hour",
+            "is_night",
+            "type_CASH_IN",
+            "type_CASH_OUT",
+            "type_DEBIT",
+            "type_PAYMENT",
+            "type_TRANSFER"
+        ]
+    },
+    "training_audit": {
+        "dataset": "train",
+        "total_rows": 4463587,
+        "sample_size": 10000,
+        "label_free_generation": true,
+        "label_independence": true,
+        "stored_feature_match": true,
+        "target_alignment": true,
+        "numerical_validity": true
+    },
+    "validation_audit": {
+        "dataset": "validation",
+        "total_rows": 980416,
+        "sample_size": 10000,
+        "label_free_generation": true,
+        "label_independence": true,
+        "stored_feature_match": true,
+        "target_alignment": true,
+        "numerical_validity": true
+    },
+    "proposed_ablation": {
+        "original_feature_count": 16,
+        "removed_features": [
+            "oldbalanceOrg",
+            "amount_balance_ratio",
+            "expected_balance",
+            "balance_depletion",
+            "insufficient_balance",
+            "zero_balance",
+            "log_balance"
+        ],
+        "retained_features": [
+            "amount",
+            "log_amount",
+            "transaction_hour",
+            "is_night",
+            "type_CASH_IN",
+            "type_CASH_OUT",
+            "type_DEBIT",
+            "type_PAYMENT",
+            "type_TRANSFER"
+        ],
+        "remaining_feature_count": 9
+    },
+    "test_dataset_used": false,
+    "model_retrained": false,
+    "final_model_selected": false,
+    "limitations": [
+        "Feature checks use sampled transactions.",
+        "Passing these checks does not prove the complete absence of data leakage.",
+        "Synthetic dataset shortcuts remain possible.",
+        "Manual feature source review is required."
+    ]
+}

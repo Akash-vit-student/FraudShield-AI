@@ -374,3 +374,77 @@ Note: All reported results are validation results
 on the synthetic PaySim dataset. Independent
 test evaluation and production readiness
 assessment are pending.
+## Model Comparison and Feature Ablation
+
+Three machine learning models were trained and evaluated:
+
+- Logistic Regression
+- Random Forest
+- XGBoost
+
+### Validation Performance
+
+| Model | F1-score | Precision | Recall |
+|---|---:|---:|---:|
+| Logistic Regression | 99.9114% | 99.8230% | 100% |
+| Random Forest | 100% | 100% | 100% |
+| XGBoost | 100% | 100% | 100% |
+
+### Dataset Shortcut Investigation
+
+A simple amount-to-sender-balance equality rule achieved
+99.5548% validation F1-score.
+
+This indicates substantial synthetic dataset shortcut
+dependence.
+
+### Feature Ablation Results
+
+| Feature Configuration | Features | Validation F1-score |
+|---|---:|---:|
+| Full Features | 16 | 100% |
+| Without Balance Features | 9 | 40.9779% |
+| Without Balance and Transaction Type | 4 | 22.0651% |
+
+### Feature Lineage Audit
+
+- 20,000 sampled transactions audited.
+- No known forbidden model input features identified.
+- Label independence checks passed.
+- No evidence of direct target leakage within the
+  scope of the audit.
+
+### Reports
+
+- [Model Comparison Report](reports/Model_Comparison_Report.md)
+- [Model Comparison Visualizations](reports/model_comparison/)
+- [Dataset Audit Reports](reports/dataset_audit/)
+- [Feature Ablation Reports](reports/feature_ablation/)
+
+### Project Limitations
+
+This project uses synthetic financial transaction data.
+High validation performance does not guarantee real-world
+fraud detection performance.
+
+The independent test dataset remains unused for model
+selection. Model scores are not calibrated probabilities.
+
+This project is an educational prototype and is not
+production-ready.
+
+### Development Status
+
+- [x] Model comparison
+- [x] Model efficiency benchmarking
+- [x] Dataset shortcut investigation
+- [x] Feature lineage audit
+- [x] Feature ablation experiments
+- [ ] Final model selection
+- [ ] Independent test evaluation
+- [ ] Risk scoring engine
+- [ ] Explainable AI integration
+- [ ] Generative AI analyst integration
+- [ ] FastAPI integration
+- [ ] Streamlit dashboard
+- [ ] Deployment
