@@ -1,0 +1,219 @@
+{
+    "project_name": "FraudShield AI 2.0",
+    "model_name": "Random Forest",
+    "algorithm": "RandomForestClassifier",
+    "model_version": "1.0.0",
+    "created_at": "2026-12-25T11:05:45.400512+00:00",
+    "model_filename": "random_forest.joblib",
+    "model_size_bytes": 219038,
+    "model_sha256": "e909b23fe79414a315f64862274a626da7247ca8e510b2608cd27c3e0aa2a3ec",
+    "dataset": "PaySim",
+    "dataset_type": "Synthetic financial transactions",
+    "target_column": "isFraud",
+    "class_mapping": {
+        "0": "Legitimate",
+        "1": "Fraud"
+    },
+    "feature_columns": [
+        "amount",
+        "oldbalanceOrg",
+        "amount_balance_ratio",
+        "expected_balance",
+        "balance_depletion",
+        "insufficient_balance",
+        "zero_balance",
+        "log_amount",
+        "log_balance",
+        "transaction_hour",
+        "is_night",
+        "type_CASH_IN",
+        "type_CASH_OUT",
+        "type_DEBIT",
+        "type_PAYMENT",
+        "type_TRANSFER"
+    ],
+    "number_of_features": 16,
+    "training_data": {
+        "total_transactions": 4463587,
+        "fraud_transactions": 3643,
+        "legitimate_transactions": 4459944,
+        "fraud_rate": 0.0008161597387930379
+    },
+    "validation_data": {
+        "total_transactions": 980416,
+        "fraud_transactions": 564,
+        "legitimate_transactions": 979852,
+        "fraud_rate": 0.0005752660095306482
+    },
+    "model_parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced_subsample",
+        "criterion": "gini",
+        "max_depth": 15,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": 0.2,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 10,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 1,
+        "warm_start": false
+    },
+    "training_time_seconds": 271.6597156524658,
+    "training_time_minutes": 4.527661927541097,
+    "number_of_trees": 100,
+    "average_tree_depth": 11.02,
+    "maximum_tree_depth": 15,
+    "total_tree_nodes": 7328,
+    "default_threshold": 0.5,
+    "optimized_threshold": 0.5,
+    "threshold_selection_reason": "Default threshold already achieves maximum F1-score",
+    "default_validation_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "false_positive_rate": 0.0,
+        "true_negatives": 979852,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "true_positives": 564,
+        "threshold": 0.5
+    },
+    "validation_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "average_precision": 1.0,
+        "false_positive_rate": 0.0
+    },
+    "confusion_matrix": {
+        "true_negatives": 979852,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "true_positives": 564
+    },
+    "feature_importance": [
+        {
+            "feature": "amount_balance_ratio",
+            "importance": 0.21964820518378061,
+            "importance_percentage": 21.964820518378062
+        },
+        {
+            "feature": "balance_depletion",
+            "importance": 0.21878024039591218,
+            "importance_percentage": 21.878024039591217
+        },
+        {
+            "feature": "insufficient_balance",
+            "importance": 0.15905184865193855,
+            "importance_percentage": 15.905184865193856
+        },
+        {
+            "feature": "expected_balance",
+            "importance": 0.1434556743926672,
+            "importance_percentage": 14.345567439266722
+        },
+        {
+            "feature": "oldbalanceOrg",
+            "importance": 0.04884487974876473,
+            "importance_percentage": 4.884487974876473
+        },
+        {
+            "feature": "log_balance",
+            "importance": 0.045894432227149604,
+            "importance_percentage": 4.58944322271496
+        },
+        {
+            "feature": "type_PAYMENT",
+            "importance": 0.039807831700738344,
+            "importance_percentage": 3.9807831700738343
+        },
+        {
+            "feature": "log_amount",
+            "importance": 0.03411126259210168,
+            "importance_percentage": 3.4111262592101674
+        },
+        {
+            "feature": "type_CASH_IN",
+            "importance": 0.030075060098496698,
+            "importance_percentage": 3.0075060098496698
+        },
+        {
+            "feature": "amount",
+            "importance": 0.022961006041151286,
+            "importance_percentage": 2.2961006041151286
+        },
+        {
+            "feature": "type_TRANSFER",
+            "importance": 0.017795754773078497,
+            "importance_percentage": 1.7795754773078498
+        },
+        {
+            "feature": "zero_balance",
+            "importance": 0.00758755578380711,
+            "importance_percentage": 0.758755578380711
+        },
+        {
+            "feature": "transaction_hour",
+            "importance": 0.00691196634442712,
+            "importance_percentage": 0.691196634442712
+        },
+        {
+            "feature": "type_CASH_OUT",
+            "importance": 0.0031953604572814236,
+            "importance_percentage": 0.31953604572814237
+        },
+        {
+            "feature": "is_night",
+            "importance": 0.001804097486002883,
+            "importance_percentage": 0.1804097486002883
+        },
+        {
+            "feature": "type_DEBIT",
+            "importance": 7.482412270201672e-05,
+            "importance_percentage": 0.007482412270201672
+        }
+    ],
+    "prediction_score_analysis": {
+        "maximum_legitimate_score": 0.2904968658265662,
+        "minimum_fraud_score": 0.8386273988598545,
+        "score_separation_gap": 0.5481305330332883
+    },
+    "environment": {
+        "python": "3.13.18",
+        "scikit_learn": "1.6.1",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "scipy": "1.16.3",
+        "joblib": "1.6.0"
+    },
+    "feature_scaling_required": false,
+    "class_imbalance_handling": "balanced_subsample",
+    "model_scores_calibrated": false,
+    "model_reload_verification": true,
+    "maximum_reload_prediction_difference": 2.7755575615628914e-17,
+    "test_dataset_used": false,
+    "independent_test_evaluation_completed": false,
+    "production_ready": false,
+    "limitations": [
+        "Model trained on synthetic PaySim transactions.",
+        "Perfect validation performance requires investigation.",
+        "Dataset shortcuts and potential leakage must be audited.",
+        "Model scores are not calibrated fraud probabilities.",
+        "Threshold selected using validation data.",
+        "Independent test evaluation is pending.",
+        "Real-world fraud detection performance is not established."
+    ]
+}
