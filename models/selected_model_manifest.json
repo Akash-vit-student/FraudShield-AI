@@ -1,0 +1,114 @@
+{
+    "project_name": "FraudShield AI 2.0",
+    "manifest_version": "1.0.0",
+    "frozen_at_utc": "2026-12-25T19:42:11.522547+00:00",
+    "source_git_commit": "d01ccb16046d8a4fa964ea5850ac596875dc046f",
+    "selected_model": "XGBoost",
+    "algorithm": "XGBClassifier",
+    "model_version": "1.0.0",
+    "model_file": "models/xgboost_model.ubj",
+    "model_format": "UBJSON",
+    "model_size_bytes": 59769,
+    "model_sha256": "2050dda95bbf6488f9b0e15b694918df1a04a9869db45f2f433b9bf132cd50bd",
+    "metadata_file": "models/xgboost_model_metadata.json",
+    "metadata_sha256": "959a53fa01b3e9b2dcaffaac9a4a4bd439cb8cb3546aa7a136fc89dade4f4f67",
+    "selection_report": "reports/final_evaluation/model_selection.json",
+    "selection_report_sha256": "a8b08913edc40ac90aae19fcc0123782259f92ee7a8cb72fdc2f3693af25a688",
+    "selection_criteria_sha256": "ecfdfe035129f3fb3c588d16db1ce5b60c000b02ea820185098a0ef198105bf9",
+    "comparison_report_sha256": "8ad1ed34082914aa8da5688a97ad28635c41105235fe3f125ab4c6a94e20d56a",
+    "feature_engineering_file": "src/feature_engineering.py",
+    "feature_engineering_sha256": "08112f73e89daa36478a8745fcde8c583229540412357d42c5abca00a0db7b5b",
+    "number_of_features": 16,
+    "feature_columns": [
+        "amount",
+        "oldbalanceOrg",
+        "amount_balance_ratio",
+        "expected_balance",
+        "balance_depletion",
+        "insufficient_balance",
+        "zero_balance",
+        "log_amount",
+        "log_balance",
+        "transaction_hour",
+        "is_night",
+        "type_CASH_IN",
+        "type_CASH_OUT",
+        "type_DEBIT",
+        "type_PAYMENT",
+        "type_TRANSFER"
+    ],
+    "feature_dtype": "float32",
+    "target_column": "isFraud",
+    "class_mapping": {
+        "0": "Legitimate",
+        "1": "Fraud"
+    },
+    "positive_class": 1,
+    "optimized_threshold": 0.548647403717041,
+    "classification_rule": "Fraud if model score >= optimized_threshold",
+    "model_scores_calibrated": false,
+    "boosting_information": {
+        "best_iteration": 1,
+        "best_boosting_rounds": 2,
+        "total_saved_boosting_rounds": 22,
+        "prediction_iteration_range": [
+            0,
+            2
+        ],
+        "iteration_range_end_exclusive": true
+    },
+    "selection_information": {
+        "selection_dataset": "Validation",
+        "runner_up": "Random Forest",
+        "decisive_criterion": "Prediction_Time_Seconds",
+        "selection_criteria": [
+            "F1_Score",
+            "Recall",
+            "Average_Precision",
+            "False_Positives",
+            "Prediction_Time_Seconds",
+            "Model_Size_Bytes"
+        ],
+        "validation_metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "average_precision": 1.0,
+            "false_positives": 0,
+            "false_negatives": 0
+        }
+    },
+    "environment": {
+        "python": "3.13.2",
+        "pandas": "2.2.3",
+        "numpy": "2.4.6",
+        "scikit_learn": "1.6.1",
+        "scipy": "1.18.1",
+        "xgboost": "3.4.1",
+        "joblib": "1.6.0",
+        "pyarrow": "26.0.1"
+    },
+    "independent_test_policy": {
+        "dataset": "data/processed/test_features.parquet",
+        "expected_transactions": 918617,
+        "expected_fraud": 4006,
+        "expected_legitimate": 914611,
+        "model_retraining_allowed": false,
+        "threshold_optimization_allowed": false,
+        "feature_selection_allowed": false,
+        "model_switching_allowed": false
+    },
+    "model_selection_completed": true,
+    "model_frozen": true,
+    "test_dataset_used_at_freeze": false,
+    "independent_test_evaluation_completed_at_freeze": false,
+    "model_retrained": false,
+    "production_ready": false,
+    "limitations": [
+        "Selection criteria were defined after reviewing validation results.",
+        "PaySim is a synthetic dataset.",
+        "Synthetic dataset shortcuts were identified during feature ablation.",
+        "Model scores are not calibrated probabilities.",
+        "Real-world performance remains unverified."
+    ]
+}

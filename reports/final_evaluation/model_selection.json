@@ -1,0 +1,57 @@
+{
+    "project": "FraudShield AI 2.0",
+    "report_type": "Final model selection",
+    "selected_at_utc": "2026-12-25T19:39:30.506953+00:00",
+    "selection_dataset": "Validation",
+    "selection_method": "Sequential priority-based ranking",
+    "selection_criteria": [
+        "F1_Score",
+        "Recall",
+        "Average_Precision",
+        "False_Positives",
+        "Prediction_Time_Seconds",
+        "Model_Size_Bytes"
+    ],
+    "sort_ascending": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+    ],
+    "selected_model": "XGBoost",
+    "runner_up": "Random Forest",
+    "decisive_criterion": "Prediction_Time_Seconds",
+    "model_file": "models/xgboost_model.ubj",
+    "metadata_file": "models/xgboost_model_metadata.json",
+    "model_sha256": "2050dda95bbf6488f9b0e15b694918df1a04a9869db45f2f433b9bf132cd50bd",
+    "metadata_sha256": "959a53fa01b3e9b2dcaffaac9a4a4bd439cb8cb3546aa7a136fc89dade4f4f67",
+    "selection_criteria_sha256": "ecfdfe035129f3fb3c588d16db1ce5b60c000b02ea820185098a0ef198105bf9",
+    "comparison_report_sha256": "8ad1ed34082914aa8da5688a97ad28635c41105235fe3f125ab4c6a94e20d56a",
+    "optimized_threshold": 0.548647403717041,
+    "validation_metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "average_precision": 1.0,
+        "false_positives": 0,
+        "false_negatives": 0
+    },
+    "model_efficiency": {
+        "model_size_bytes": 59769,
+        "batch_prediction_time_seconds": 0.1001938999979756
+    },
+    "model_selection_completed": true,
+    "model_frozen": false,
+    "test_dataset_used": false,
+    "model_retrained": false,
+    "production_ready": false,
+    "limitations": [
+        "Selection criteria were defined after reviewing validation results.",
+        "PaySim is a synthetic dataset.",
+        "Synthetic dataset shortcuts were identified during feature ablation.",
+        "Model scores are not calibrated probabilities.",
+        "Real-world performance remains unverified."
+    ]
+}
