@@ -448,3 +448,88 @@ production-ready.
 - [ ] FastAPI integration
 - [ ] Streamlit dashboard
 - [ ] Deployment
+## Final Machine Learning Model Evaluation
+
+The final selected machine learning model is XGBoost.
+
+Model selection was performed using validation data,
+and the model configuration was frozen before independent
+test evaluation.
+
+### Independent Test Results
+
+| Metric | Result |
+|---|---:|
+| Test Transactions | 918,617 |
+| Actual Fraud | 4,006 |
+| Detected Fraud | 3,992 |
+| Missed Fraud | 14 |
+| False Positives | 0 |
+| Accuracy | 99.9985% |
+| Precision | 100% |
+| Recall | 99.6505% |
+| F1-score | 99.8250% |
+| ROC-AUC | 0.999809 |
+| Average Precision | 0.999751 |
+
+### Final Evaluation Dashboard
+
+![Final Evaluation Dashboard](reports/final_evaluation/figures/08_final_evaluation_dashboard.png)
+
+### Confusion Matrix
+
+![Independent Test Confusion Matrix](reports/final_evaluation/figures/01_independent_test_confusion_matrix.png)
+
+### Distribution Shift Analysis
+
+![Fraud Prevalence Shift](reports/final_evaluation/error_analysis/figures/01_fraud_prevalence_shift.png)
+
+### Error Analysis
+
+The model missed 13 zero-value CASH_OUT transactions
+and one partial-balance TRANSFER transaction.
+
+The test fraud prevalence was approximately 7.58 times
+higher than the validation fraud prevalence.
+
+No model retraining, threshold modification, or model
+switching was performed after independent test evaluation.
+
+### Evaluation Documentation
+
+- [Final Evaluation Report](reports/Final_Evaluation_Report.md)
+- [Model Selection Criteria](reports/final_evaluation/Model_Selection_Criteria.md)
+- [Independent Test Metrics](reports/final_evaluation/independent_test_metrics.json)
+- [Error Analysis Summary](reports/final_evaluation/error_analysis/error_analysis_summary.json)
+- [Evaluation Visualizations](reports/final_evaluation/figures/)
+- [Error Analysis Reports](reports/final_evaluation/error_analysis/)
+
+### Development Status
+
+- [x] Project environment setup
+- [x] Exploratory data analysis
+- [x] Data preprocessing
+- [x] Feature engineering
+- [x] Logistic Regression development
+- [x] Random Forest development
+- [x] XGBoost development
+- [x] Model comparison and dataset auditing
+- [x] Final model selection and independent evaluation
+- [ ] Real-time fraud risk engine
+- [ ] Explainable AI integration
+- [ ] Generative AI fraud analyst
+- [ ] REST API and database integration
+- [ ] Interactive Streamlit dashboard
+- [ ] System testing and cloud deployment
+
+### Important Disclaimer
+
+FraudShield AI 2.0 is an educational fraud detection
+prototype developed using the synthetic PaySim dataset.
+
+The reported results do not establish real-world banking
+fraud detection performance.
+
+Model scores are not calibrated probabilities.
+
+The system is not production-ready.

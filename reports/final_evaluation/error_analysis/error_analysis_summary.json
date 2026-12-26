@@ -1,0 +1,40 @@
+{
+    "project": "FraudShield AI 2.0",
+    "analysis_type": "Post-evaluation descriptive error analysis",
+    "selected_model": "XGBoost",
+    "frozen_threshold": 0.548647403717041,
+    "test_transactions": 918617,
+    "detected_fraud": 3992,
+    "missed_fraud": 14,
+    "false_positives": 0,
+    "test_to_validation_fraud_rate_ratio": 7.580672817927184,
+    "missed_fraud_by_type": {
+        "CASH_IN": 0,
+        "CASH_OUT": 13,
+        "DEBIT": 0,
+        "PAYMENT": 0,
+        "TRANSFER": 1
+    },
+    "missed_fraud_exact_balance_matches": 13,
+    "detected_fraud_exact_balance_matches": 3892,
+    "missed_fraud_score_statistics": {
+        "minimum": 0.4513375163078308,
+        "median": 0.5486150979995728,
+        "maximum": 0.5486150979995728
+    },
+    "raw_data_alignment_verified": true,
+    "engineered_features_verified": true,
+    "model_retrained": false,
+    "new_model_predictions_generated": false,
+    "threshold_modified": false,
+    "model_switched": false,
+    "production_ready": false,
+    "limitations": [
+        "PaySim is a synthetic dataset.",
+        "Error analysis is descriptive and does not establish causality.",
+        "Only 14 missed fraud cases were observed.",
+        "Model scores are not calibrated probabilities.",
+        "The test dataset must not be used for model tuning.",
+        "Real-world generalization remains unverified."
+    ]
+}

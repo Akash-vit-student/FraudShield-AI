@@ -1,0 +1,71 @@
+{
+    "project": "FraudShield AI 2.0",
+    "evaluation_type": "Independent test evaluation",
+    "evaluated_at_utc": "2026-12-26T16:54:38.344369+00:00",
+    "evaluation_git_commit": "b22a1a0f464ff406c5bcbbde798172a0edf9a959",
+    "freeze_git_commit": "b22a1a0",
+    "selected_model": "XGBoost",
+    "model_sha256": "2050dda95bbf6488f9b0e15b694918df1a04a9869db45f2f433b9bf132cd50bd",
+    "manifest_sha256": "bdb95f96c9e5f35bd58eb17a1d481e1079ae5cfd45db1756acaad6a00705f20f",
+    "test_dataset_sha256": "318a4c06a82abbd5105a2d726ccac7c799bc67ea52905ab6edbb0304bb0edfea",
+    "optimized_threshold": 0.548647403717041,
+    "prediction_iteration_range": [
+        0,
+        2
+    ],
+    "number_of_features": 16,
+    "test_dataset": {
+        "total_transactions": 918617,
+        "legitimate_transactions": 914611,
+        "fraudulent_transactions": 4006,
+        "fraud_rate": 0.004360903401526425
+    },
+    "test_metrics": {
+        "accuracy": 0.9999847596985468,
+        "precision": 1.0,
+        "recall": 0.9965052421367948,
+        "f1_score": 0.9982495623905977,
+        "roc_auc": 0.9998093507020117,
+        "average_precision": 0.9997514671983702,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "false_negative_rate": 0.003494757863205192,
+        "true_negatives": 914611,
+        "false_positives": 0,
+        "false_negatives": 14,
+        "true_positives": 3992
+    },
+    "validation_metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "average_precision": 1.0,
+        "false_positives": 0,
+        "false_negatives": 0
+    },
+    "inference_performance": {
+        "model_loading_time_seconds": 0.014858499998808838,
+        "batch_prediction_time_seconds": 0.08422060000157217,
+        "transactions_per_second": 10907272.092372317
+    },
+    "score_statistics": {
+        "maximum_legitimate_score": 0.5428715348243713,
+        "minimum_fraud_score": 0.4513375163078308
+    },
+    "prediction_file_sha256": "63a016d69f50b41ef60baa9986c89fc1a9c0630ccd9abcca3ed7fc050497e4e3",
+    "model_frozen": true,
+    "test_dataset_used": true,
+    "independent_test_evaluation_completed": true,
+    "model_retrained": false,
+    "threshold_optimized_on_test": false,
+    "model_switched": false,
+    "model_scores_calibrated": false,
+    "production_ready": false,
+    "limitations": [
+        "Selection criteria were defined after reviewing validation results.",
+        "PaySim is a synthetic dataset.",
+        "Synthetic dataset shortcuts were identified during feature ablation.",
+        "Model scores are not calibrated probabilities.",
+        "Real-world performance remains unverified."
+    ]
+}
