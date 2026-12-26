@@ -533,3 +533,90 @@ fraud detection performance.
 Model scores are not calibrated probabilities.
 
 The system is not production-ready.
+
+
+---
+
+## Day 10: Real-Time Payment Fraud and Hybrid Risk Engine
+
+Status: Completed
+
+### Implemented Modules
+
+- Transaction input validation
+- Frozen XGBoost prediction pipeline
+- Independent business rule engine
+- Hybrid risk scoring engine
+- ALLOW, REVIEW, and BLOCK decision policy
+- Synthetic real-time transaction simulator
+- Structured JSON transaction assessments
+- Automated unit and integration testing
+
+### Hybrid Risk Scoring
+
+The system combines machine learning classification points
+with independent business rule points.
+
+Final Risk Score = min(100, ML Points + Business Rule Points)
+
+| Risk Score | Decision |
+|------------|----------|
+| 0-24 | ALLOW |
+| 25-59 | REVIEW |
+| 60-100 | BLOCK |
+
+### Simulation Results
+
+- Total simulated transaction executions: 90
+- ALLOW: 64
+- REVIEW: 17
+- BLOCK: 9
+
+### Automated Testing Results
+
+| Module | Passed Tests |
+|--------|--------------|
+| Feature Engineering | 15 |
+| Transaction Validator | 69 |
+| XGBoost Prediction | 41 |
+| Business Rule Engine | 47 |
+| Hybrid Risk Engine | 89 |
+| Transaction Simulator | 85 |
+| Total | 346 |
+
+- Total passed: 346
+- Total failed: 0
+- Automated test pass rate: 100%
+- Regression testing time: 6.18 seconds
+- Frozen model integrity: Verified
+
+### Run the Transaction Simulator
+
+```bash
+python -m src.simulator
+```
+
+### Run a Custom Simulation
+
+```bash
+python -m src.simulator --count 50 --interval 0 --risk-rate 0.30 --seed 42
+```
+
+### Run Automated Tests
+
+```bash
+python -m pytest tests/ -v
+```
+
+### Documentation
+
+[Real-Time Risk Engine Report](reports/Real_Time_Risk_Engine_Report.md)
+
+### Important Notice
+
+This project uses synthetic transaction data and demonstration
+risk policies. The hybrid risk score is not a calibrated fraud
+probability. Automated test success does not establish real-world
+fraud detection accuracy.
+
+The system is not intended for production payment processing.
