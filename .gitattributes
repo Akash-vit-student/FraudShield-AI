@@ -1,0 +1,6 @@
+src/feature_engineering.py text eol=crlf
+models/selected_model_manifest.json text eol=crlf
+models/xgboost_model_metadata.json text eol=lf
+*.ubj binary
+*.joblib binary
+*.png binary
