@@ -1,0 +1,47 @@
+{
+    "visualization_version": "1.0.0",
+    "synthetic_transactions": true,
+    "ground_truth_available": false,
+    "transactions_explained": 7,
+    "features_per_transaction": 16,
+    "total_feature_contributions": 112,
+    "waterfall_charts_generated": 7,
+    "local_contribution_charts_generated": 7,
+    "comparison_charts_generated": 1,
+    "total_visualizations_generated": 15,
+    "csv_reports_generated": 2,
+    "shap_version": "0.54.1",
+    "xgboost_version": "3.4.1",
+    "explained_boosting_rounds": 2,
+    "classification_threshold": 0.548647403717041,
+    "shap_output_space": "raw_log_odds",
+    "model_classification_counts": {
+        "LEGITIMATE": 6,
+        "FRAUD": 1
+    },
+    "hybrid_decision_counts": {
+        "ALLOW": 4,
+        "REVIEW": 1,
+        "BLOCK": 2
+    },
+    "maximum_margin_reconstruction_error": 1.783701009117067e-08,
+    "maximum_score_reconstruction_error": 4.579006745997205e-08,
+    "total_execution_time_seconds": 9.3627,
+    "model_checksum_verified": true,
+    "all_reconstruction_checks_passed": true,
+    "model_retrained": false,
+    "threshold_modified": false,
+    "independent_test_dataset_accessed": false,
+    "score_calibrated": false,
+    "causal_explanation": false,
+    "production_ready": false,
+    "limitations": [
+        "All transactions are synthetic demonstrations.",
+        "Model classifications are not verified fraud labels.",
+        "SHAP explains model output, not business rules.",
+        "SHAP contributions are not causal explanations.",
+        "Model scores are not calibrated probabilities.",
+        "Hybrid decisions are simulated policy decisions.",
+        "Charts require visual inspection."
+    ]
+}

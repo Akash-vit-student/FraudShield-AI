@@ -1,0 +1,29 @@
+{
+    "formatter_version": "1.0.0",
+    "transactions_explained": 7,
+    "features_per_transaction": 16,
+    "total_feature_contributions": 112,
+    "model_classification_counts": {
+        "LEGITIMATE": 6,
+        "FRAUD": 1
+    },
+    "hybrid_decision_counts": {
+        "ALLOW": 4,
+        "REVIEW": 1,
+        "BLOCK": 2
+    },
+    "maximum_score_reconstruction_error": 4.579006745997205e-08,
+    "average_explanation_time_ms": 57.0066,
+    "deterministic_explanations_verified": true,
+    "model_checksum_verified": true,
+    "classification_threshold": 0.548647403717041,
+    "synthetic_transactions": true,
+    "ground_truth_available": false,
+    "generative_ai_used": false,
+    "api_calls_made": 0,
+    "model_retrained": false,
+    "threshold_modified": false,
+    "independent_test_dataset_accessed": false,
+    "score_calibrated": false,
+    "production_ready": false
+}

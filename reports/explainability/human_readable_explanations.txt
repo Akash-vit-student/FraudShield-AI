@@ -1,0 +1,345 @@
+Scenario: Routine Payment
+===========================================================================
+FRAUDSHIELD AI 2.0 - TRANSACTION EXPLANATION
+===========================================================================
+
+Transaction ID: WATERFALL1001
+Transaction type: PAYMENT
+Amount: 1,500.00
+
+1. MACHINE LEARNING ASSESSMENT
+The machine learning model produced a fraud score of 0.45133752, which is below the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as LEGITIMATE by the model. This classification does not guarantee safety.
+
+2. FEATURES INCREASING MODEL OUTPUT
+- Amount-to-balance ratio (0.0300) contributed towards a higher model fraud score.
+  SHAP contribution: +0.01350653 raw log-odds
+- Insufficient balance indicator (No) contributed towards a higher model fraud score.
+  SHAP contribution: +0.01100072 raw log-odds
+- Transaction hour (00:00 (simulated hour)) contributed towards a higher model fraud score.
+  SHAP contribution: +0.00737275 raw log-odds
+
+3. FEATURES DECREASING MODEL OUTPUT
+- Balance depletion indicator (No) contributed towards a lower model fraud score.
+  SHAP contribution: -0.10236837 raw log-odds
+- Expected remaining balance (48,500.00) contributed towards a lower model fraud score.
+  SHAP contribution: -0.05933566 raw log-odds
+- Payment transaction indicator (Yes) contributed towards a lower model fraud score.
+  SHAP contribution: -0.05551472 raw log-odds
+
+4. BUSINESS RULE ASSESSMENT
+No configured business risk rules were triggered. This does not establish that the transaction is safe.
+
+5. HYBRID RISK DECISION
+The hybrid risk engine assigned 0 machine learning points and 0 business rule points. The combined score before capping was 0. The final risk score was 0 out of 100, resulting in a LOW risk level and a simulated ALLOW decision.
+
+6. DEMONSTRATION RECOMMENDATION
+Under the demonstration policy, this transaction would be allowed. This does not guarantee legitimacy.
+
+7. IMPORTANT LIMITATIONS
+- This system is an educational fraud detection prototype.
+- Model scores are not calibrated fraud probabilities.
+- SHAP contributions explain model output, not causation.
+- Correlated features may share model contributions.
+- Business rules are demonstration policies.
+- Model classifications do not establish actual fraud.
+- Hybrid decisions are simulated and do not execute payments.
+- No transaction history or customer behaviour data is assessed.
+===========================================================================
+
+Scenario: Full Balance Transfer
+===========================================================================
+FRAUDSHIELD AI 2.0 - TRANSACTION EXPLANATION
+===========================================================================
+
+Transaction ID: WATERFALL1002
+Transaction type: TRANSFER
+Amount: 250,000.00
+
+1. MACHINE LEARNING ASSESSMENT
+The machine learning model produced a fraud score of 0.54865563, which meets or exceeds the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as FRAUD by the model. This classification does not confirm actual fraud.
+
+2. FEATURES INCREASING MODEL OUTPUT
+- Balance depletion indicator (Yes) contributed towards a higher model fraud score.
+  SHAP contribution: +0.06187882 raw log-odds
+- Amount-to-balance ratio (1.0000) contributed towards a higher model fraud score.
+  SHAP contribution: +0.05494281 raw log-odds
+- Expected remaining balance (0.00) contributed towards a higher model fraud score.
+  SHAP contribution: +0.04512527 raw log-odds
+
+3. FEATURES DECREASING MODEL OUTPUT
+- Transaction amount (250,000.00) contributed towards a lower model fraud score.
+  SHAP contribution: -0.00111226 raw log-odds
+- Sender's available balance (250,000.00) contributed towards a lower model fraud score.
+  SHAP contribution: -0.00044556 raw log-odds
+- Log-transformed sender balance (12.4292) contributed towards a lower model fraud score.
+  SHAP contribution: -0.00011779 raw log-odds
+
+4. BUSINESS RULE ASSESSMENT
+4 business risk rule(s) were triggered. The combined business rule score was 65 out of 100. Overlapping rules were not counted multiple times.
+- BR001: Outgoing transaction amount 250,000.00 meets or exceeds the configured high-value limit of 100,000.00. This rule contributed 20 points to the business rule score.
+- BR002: Outgoing transaction uses at least 80% of the available sender balance. This rule was triggered but its points were not added because a higher-priority rule in the same scoring group was counted.
+- BR003: Outgoing transaction would consume the entire available sender balance. This rule contributed 30 points to the business rule score.
+- BR005: High-value outgoing transaction occurred during the configured simulated night period. This rule contributed 15 points to the business rule score.
+
+5. HYBRID RISK DECISION
+The hybrid risk engine assigned 70 machine learning points and 65 business rule points. The combined score before capping was 135. The final risk score was 100 out of 100, resulting in a HIGH risk level and a simulated BLOCK decision.
+
+6. DEMONSTRATION RECOMMENDATION
+Under the demonstration policy, this transaction would be blocked and referred for further investigation.
+
+7. IMPORTANT LIMITATIONS
+- This system is an educational fraud detection prototype.
+- Model scores are not calibrated fraud probabilities.
+- SHAP contributions explain model output, not causation.
+- Correlated features may share model contributions.
+- Business rules are demonstration policies.
+- Model classifications do not establish actual fraud.
+- Hybrid decisions are simulated and do not execute payments.
+- No transaction history or customer behaviour data is assessed.
+===========================================================================
+
+Scenario: Large Balance Utilization
+===========================================================================
+FRAUDSHIELD AI 2.0 - TRANSACTION EXPLANATION
+===========================================================================
+
+Transaction ID: WATERFALL1003
+Transaction type: CASH_OUT
+Amount: 90,000.00
+
+1. MACHINE LEARNING ASSESSMENT
+The machine learning model produced a fraud score of 0.45225716, which is below the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as LEGITIMATE by the model. This classification does not guarantee safety.
+
+2. FEATURES INCREASING MODEL OUTPUT
+- Amount-to-balance ratio (0.9000) contributed towards a higher model fraud score.
+  SHAP contribution: +0.02290880 raw log-odds
+- Insufficient balance indicator (No) contributed towards a higher model fraud score.
+  SHAP contribution: +0.01135985 raw log-odds
+- Cash-out transaction indicator (Yes) contributed towards a higher model fraud score.
+  SHAP contribution: +0.00225717 raw log-odds
+
+3. FEATURES DECREASING MODEL OUTPUT
+- Expected remaining balance (10,000.00) contributed towards a lower model fraud score.
+  SHAP contribution: -0.12243193 raw log-odds
+- Balance depletion indicator (No) contributed towards a lower model fraud score.
+  SHAP contribution: -0.10164555 raw log-odds
+- Transaction amount (90,000.00) contributed towards a lower model fraud score.
+  SHAP contribution: -0.00275242 raw log-odds
+
+4. BUSINESS RULE ASSESSMENT
+1 business risk rule(s) were triggered. The combined business rule score was 25 out of 100. Overlapping rules were not counted multiple times.
+- BR002: Outgoing transaction uses at least 80% of the available sender balance. This rule contributed 25 points to the business rule score.
+
+5. HYBRID RISK DECISION
+The hybrid risk engine assigned 0 machine learning points and 25 business rule points. The combined score before capping was 25. The final risk score was 25 out of 100, resulting in a MEDIUM risk level and a simulated REVIEW decision.
+
+6. DEMONSTRATION RECOMMENDATION
+Under the demonstration policy, this transaction would be referred for manual review.
+
+7. IMPORTANT LIMITATIONS
+- This system is an educational fraud detection prototype.
+- Model scores are not calibrated fraud probabilities.
+- SHAP contributions explain model output, not causation.
+- Correlated features may share model contributions.
+- Business rules are demonstration policies.
+- Model classifications do not establish actual fraud.
+- Hybrid decisions are simulated and do not execute payments.
+- No transaction history or customer behaviour data is assessed.
+===========================================================================
+
+Scenario: Insufficient Balance
+===========================================================================
+FRAUDSHIELD AI 2.0 - TRANSACTION EXPLANATION
+===========================================================================
+
+Transaction ID: WATERFALL1004
+Transaction type: TRANSFER
+Amount: 200,000.00
+
+1. MACHINE LEARNING ASSESSMENT
+The machine learning model produced a fraud score of 0.45134568, which is below the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as LEGITIMATE by the model. This classification does not guarantee safety.
+
+2. FEATURES INCREASING MODEL OUTPUT
+- Balance depletion indicator (Yes) contributed towards a higher model fraud score.
+  SHAP contribution: +0.02438295 raw log-odds
+- Expected remaining balance (0.00) contributed towards a higher model fraud score.
+  SHAP contribution: +0.01191363 raw log-odds
+- Transaction hour (23:00 (simulated hour)) contributed towards a higher model fraud score.
+  SHAP contribution: +0.00285263 raw log-odds
+
+3. FEATURES DECREASING MODEL OUTPUT
+- Insufficient balance indicator (Yes) contributed towards a lower model fraud score.
+  SHAP contribution: -0.17767684 raw log-odds
+- Amount-to-balance ratio (2.0000) contributed towards a lower model fraud score.
+  SHAP contribution: -0.05564209 raw log-odds
+- Sender's available balance (100,000.00) contributed towards a lower model fraud score.
+  SHAP contribution: -0.00124862 raw log-odds
+
+4. BUSINESS RULE ASSESSMENT
+5 business risk rule(s) were triggered. The combined business rule score was 70 out of 100. Overlapping rules were not counted multiple times.
+- BR001: Outgoing transaction amount 200,000.00 meets or exceeds the configured high-value limit of 100,000.00. This rule contributed 20 points to the business rule score.
+- BR002: Outgoing transaction uses at least 80% of the available sender balance. This rule was triggered but its points were not added because a higher-priority rule in the same scoring group was counted.
+- BR003: Outgoing transaction would consume the entire available sender balance. This rule was triggered but its points were not added because a higher-priority rule in the same scoring group was counted.
+- BR004: Transaction amount 200,000.00 exceeds sender balance 100,000.00. This rule contributed 35 points to the business rule score.
+- BR005: High-value outgoing transaction occurred during the configured simulated night period. This rule contributed 15 points to the business rule score.
+
+5. HYBRID RISK DECISION
+The hybrid risk engine assigned 0 machine learning points and 70 business rule points. The combined score before capping was 70. The final risk score was 70 out of 100, resulting in a HIGH risk level and a simulated BLOCK decision.
+
+6. DEMONSTRATION RECOMMENDATION
+Under the demonstration policy, this transaction would be blocked and referred for further investigation.
+
+7. IMPORTANT LIMITATIONS
+- This system is an educational fraud detection prototype.
+- Model scores are not calibrated fraud probabilities.
+- SHAP contributions explain model output, not causation.
+- Correlated features may share model contributions.
+- Business rules are demonstration policies.
+- Model classifications do not establish actual fraud.
+- Hybrid decisions are simulated and do not execute payments.
+- No transaction history or customer behaviour data is assessed.
+===========================================================================
+
+Scenario: Incoming Cash Transaction
+===========================================================================
+FRAUDSHIELD AI 2.0 - TRANSACTION EXPLANATION
+===========================================================================
+
+Transaction ID: WATERFALL1005
+Transaction type: CASH_IN
+Amount: 10,000.00
+
+1. MACHINE LEARNING ASSESSMENT
+The machine learning model produced a fraud score of 0.45133752, which is below the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as LEGITIMATE by the model. This classification does not guarantee safety.
+
+2. FEATURES INCREASING MODEL OUTPUT
+- Amount-to-balance ratio (0.5000) contributed towards a higher model fraud score.
+  SHAP contribution: +0.02232143 raw log-odds
+- Insufficient balance indicator (No) contributed towards a higher model fraud score.
+  SHAP contribution: +0.01134478 raw log-odds
+- Log-transformed sender balance (9.9035) contributed towards a higher model fraud score.
+  SHAP contribution: +0.00017562 raw log-odds
+
+3. FEATURES DECREASING MODEL OUTPUT
+- Expected remaining balance (30,000.00) contributed towards a lower model fraud score.
+  SHAP contribution: -0.12223399 raw log-odds
+- Balance depletion indicator (No) contributed towards a lower model fraud score.
+  SHAP contribution: -0.10294405 raw log-odds
+- Transaction amount (10,000.00) contributed towards a lower model fraud score.
+  SHAP contribution: -0.00143631 raw log-odds
+
+4. BUSINESS RULE ASSESSMENT
+No configured business risk rules were triggered. This does not establish that the transaction is safe.
+
+5. HYBRID RISK DECISION
+The hybrid risk engine assigned 0 machine learning points and 0 business rule points. The combined score before capping was 0. The final risk score was 0 out of 100, resulting in a LOW risk level and a simulated ALLOW decision.
+
+6. DEMONSTRATION RECOMMENDATION
+Under the demonstration policy, this transaction would be allowed. This does not guarantee legitimacy.
+
+7. IMPORTANT LIMITATIONS
+- This system is an educational fraud detection prototype.
+- Model scores are not calibrated fraud probabilities.
+- SHAP contributions explain model output, not causation.
+- Correlated features may share model contributions.
+- Business rules are demonstration policies.
+- Model classifications do not establish actual fraud.
+- Hybrid decisions are simulated and do not execute payments.
+- No transaction history or customer behaviour data is assessed.
+===========================================================================
+
+Scenario: High Value Transfer
+===========================================================================
+FRAUDSHIELD AI 2.0 - TRANSACTION EXPLANATION
+===========================================================================
+
+Transaction ID: WATERFALL1006
+Transaction type: TRANSFER
+Amount: 150,000.00
+
+1. MACHINE LEARNING ASSESSMENT
+The machine learning model produced a fraud score of 0.45133752, which is below the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as LEGITIMATE by the model. This classification does not guarantee safety.
+
+2. FEATURES INCREASING MODEL OUTPUT
+- Amount-to-balance ratio (0.3000) contributed towards a higher model fraud score.
+  SHAP contribution: +0.02291096 raw log-odds
+- Insufficient balance indicator (No) contributed towards a higher model fraud score.
+  SHAP contribution: +0.01138839 raw log-odds
+- Transfer transaction indicator (Yes) contributed towards a higher model fraud score.
+  SHAP contribution: +0.00037179 raw log-odds
+
+3. FEATURES DECREASING MODEL OUTPUT
+- Expected remaining balance (350,000.00) contributed towards a lower model fraud score.
+  SHAP contribution: -0.11988029 raw log-odds
+- Balance depletion indicator (No) contributed towards a lower model fraud score.
+  SHAP contribution: -0.10275909 raw log-odds
+- Transaction amount (150,000.00) contributed towards a lower model fraud score.
+  SHAP contribution: -0.00489457 raw log-odds
+
+4. BUSINESS RULE ASSESSMENT
+1 business risk rule(s) were triggered. The combined business rule score was 20 out of 100. Overlapping rules were not counted multiple times.
+- BR001: Outgoing transaction amount 150,000.00 meets or exceeds the configured high-value limit of 100,000.00. This rule contributed 20 points to the business rule score.
+
+5. HYBRID RISK DECISION
+The hybrid risk engine assigned 0 machine learning points and 20 business rule points. The combined score before capping was 20. The final risk score was 20 out of 100, resulting in a LOW risk level and a simulated ALLOW decision.
+
+6. DEMONSTRATION RECOMMENDATION
+Under the demonstration policy, this transaction would be allowed. This does not guarantee legitimacy.
+
+7. IMPORTANT LIMITATIONS
+- This system is an educational fraud detection prototype.
+- Model scores are not calibrated fraud probabilities.
+- SHAP contributions explain model output, not causation.
+- Correlated features may share model contributions.
+- Business rules are demonstration policies.
+- Model classifications do not establish actual fraud.
+- Hybrid decisions are simulated and do not execute payments.
+- No transaction history or customer behaviour data is assessed.
+===========================================================================
+
+Scenario: Zero Value Cash Out
+===========================================================================
+FRAUDSHIELD AI 2.0 - TRANSACTION EXPLANATION
+===========================================================================
+
+Transaction ID: WATERFALL1007
+Transaction type: CASH_OUT
+Amount: 0.00
+
+1. MACHINE LEARNING ASSESSMENT
+The machine learning model produced a fraud score of 0.54861510, which is below the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as LEGITIMATE by the model. This classification does not guarantee safety.
+
+2. FEATURES INCREASING MODEL OUTPUT
+- Transaction amount (0.00) contributed towards a higher model fraud score.
+  SHAP contribution: +0.08013105 raw log-odds
+- Amount-to-balance ratio (0.0000) contributed towards a higher model fraud score.
+  SHAP contribution: +0.05469795 raw log-odds
+- Cash-out transaction indicator (Yes) contributed towards a higher model fraud score.
+  SHAP contribution: +0.05245855 raw log-odds
+
+3. FEATURES DECREASING MODEL OUTPUT
+- Balance depletion indicator (No) contributed towards a lower model fraud score.
+  SHAP contribution: -0.06152062 raw log-odds
+- Transfer transaction indicator (No) contributed towards a lower model fraud score.
+  SHAP contribution: -0.00027892 raw log-odds
+
+4. BUSINESS RULE ASSESSMENT
+No configured business risk rules were triggered. This does not establish that the transaction is safe.
+
+5. HYBRID RISK DECISION
+The hybrid risk engine assigned 0 machine learning points and 0 business rule points. The combined score before capping was 0. The final risk score was 0 out of 100, resulting in a LOW risk level and a simulated ALLOW decision.
+
+6. DEMONSTRATION RECOMMENDATION
+Under the demonstration policy, this transaction would be allowed. This does not guarantee legitimacy.
+
+7. IMPORTANT LIMITATIONS
+- This system is an educational fraud detection prototype.
+- Model scores are not calibrated fraud probabilities.
+- SHAP contributions explain model output, not causation.
+- Correlated features may share model contributions.
+- Business rules are demonstration policies.
+- Model classifications do not establish actual fraud.
+- Hybrid decisions are simulated and do not execute payments.
+- No transaction history or customer behaviour data is assessed.
+===========================================================================
+

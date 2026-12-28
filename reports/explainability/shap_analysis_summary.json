@@ -1,0 +1,79 @@
+{
+    "analysis_version": "1.0.0",
+    "dataset": "PaySim",
+    "dataset_split": "training",
+    "synthetic_dataset": true,
+    "total_training_rows": 4463587,
+    "sample_size": 5000,
+    "sampling_method": "uniform_random_without_replacement",
+    "random_seed": 42,
+    "feature_count": 16,
+    "shap_version": "0.54.1",
+    "xgboost_version": "3.4.1",
+    "original_boosting_rounds": 22,
+    "explained_boosting_rounds": 2,
+    "classification_threshold": 0.548647403717041,
+    "shap_output_space": "raw_log_odds",
+    "actual_legitimate_count": 4994,
+    "actual_fraud_count": 6,
+    "predicted_legitimate_count": 4994,
+    "predicted_fraud_count": 6,
+    "maximum_margin_reconstruction_error": 3.9376459426421206e-08,
+    "maximum_score_reconstruction_error": 5.370838512819276e-08,
+    "mean_score_reconstruction_error": 2.700386011472711e-08,
+    "top_five_features": [
+        {
+            "rank": 1,
+            "feature": "insufficient_balance",
+            "mean_absolute_shap": 0.07815651408974081,
+            "relative_importance_percentage": 31.686425826053284
+        },
+        {
+            "rank": 2,
+            "feature": "balance_depletion",
+            "mean_absolute_shap": 0.06562665128037333,
+            "relative_importance_percentage": 26.606534877184036
+        },
+        {
+            "rank": 3,
+            "feature": "expected_balance",
+            "mean_absolute_shap": 0.041840065895672886,
+            "relative_importance_percentage": 16.962912944635107
+        },
+        {
+            "rank": 4,
+            "feature": "amount_balance_ratio",
+            "mean_absolute_shap": 0.03855266201160848,
+            "relative_importance_percentage": 15.630124749743498
+        },
+        {
+            "rank": 5,
+            "feature": "type_PAYMENT",
+            "mean_absolute_shap": 0.015170931123485115,
+            "relative_importance_percentage": 6.150640024765062
+        }
+    ],
+    "nonzero_importance_features": 12,
+    "zero_importance_features": 4,
+    "shap_computation_time_seconds": 0.0634,
+    "total_analysis_time_seconds": 7.9226,
+    "csv_reports_generated": 3,
+    "visualizations_generated": 5,
+    "all_additivity_checks_passed": true,
+    "model_checksum_verified": true,
+    "model_retrained": false,
+    "threshold_modified": false,
+    "independent_test_dataset_accessed": false,
+    "score_calibrated": false,
+    "causal_explanation": false,
+    "production_ready": false,
+    "limitations": [
+        "Analysis uses a random synthetic training sample.",
+        "Rare fraud patterns may be underrepresented.",
+        "Feature importance is sample-dependent.",
+        "SHAP contributions are not causal explanations.",
+        "Relative importance is not fraud probability.",
+        "Training sample analysis is not independent evaluation.",
+        "SHAP explains the ML model, not the hybrid risk policy."
+    ]
+}

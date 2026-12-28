@@ -1,0 +1,2454 @@
+[
+    {
+        "formatter_version": "1.0.0",
+        "transaction_id": "WATERFALL1001",
+        "transaction": {
+            "transaction_id": "WATERFALL1001",
+            "step": 25,
+            "type": "PAYMENT",
+            "amount": 1500.0,
+            "oldbalanceOrg": 50000.0,
+            "oldbalanceDest": 20000.0
+        },
+        "model_prediction": {
+            "transaction_id": "WATERFALL1001",
+            "model_name": "XGBoost",
+            "model_version": "1.0.0",
+            "fraud_score": 0.4513375163078308,
+            "classification_threshold": 0.548647403717041,
+            "predicted_label": 0,
+            "predicted_class": "LEGITIMATE",
+            "threshold_margin": -0.0973098874092102,
+            "feature_count": 16,
+            "feature_generation_time_ms": 23.936600002343766,
+            "model_inference_time_ms": 4.367200002889149,
+            "total_prediction_time_ms": 28.319000004557893,
+            "score_calibrated": false,
+            "production_ready": false
+        },
+        "model_summary": "The machine learning model produced a fraud score of 0.45133752, which is below the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as LEGITIMATE by the model. This classification does not guarantee safety.",
+        "shap_summary": {
+            "output_space": "raw_log_odds",
+            "base_value": -6.132473208708689e-05,
+            "original_raw_margin": -0.19526785612106323,
+            "reconstructed_raw_margin": -0.195267853823907,
+            "reconstructed_score": 0.45133756138338804,
+            "margin_reconstruction_error": 2.2971562430029735e-09,
+            "score_reconstruction_error": 4.507555723121115e-08,
+            "total_features": 16,
+            "increasing_feature_count": 5,
+            "decreasing_feature_count": 7,
+            "negligible_feature_count": 4
+        },
+        "top_increasing_features": [
+            {
+                "feature": "amount_balance_ratio",
+                "feature_name": "Amount-to-balance ratio",
+                "feature_value": 0.029999999329447746,
+                "formatted_value": "0.0300",
+                "shap_value": 0.013506533578038216,
+                "absolute_shap_value": 0.013506533578038216,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Amount-to-balance ratio (0.0300) contributed towards a higher model fraud score.",
+                "importance_rank": 4
+            },
+            {
+                "feature": "insufficient_balance",
+                "feature_name": "Insufficient balance indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.011000723578035831,
+                "absolute_shap_value": 0.011000723578035831,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Insufficient balance indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 5
+            },
+            {
+                "feature": "transaction_hour",
+                "feature_name": "Transaction hour",
+                "feature_value": 0.0,
+                "formatted_value": "00:00 (simulated hour)",
+                "shap_value": 0.007372748106718063,
+                "absolute_shap_value": 0.007372748106718063,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Transaction hour (00:00 (simulated hour)) contributed towards a higher model fraud score.",
+                "importance_rank": 6
+            }
+        ],
+        "top_decreasing_features": [
+            {
+                "feature": "balance_depletion",
+                "feature_name": "Balance depletion indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": -0.10236836969852448,
+                "absolute_shap_value": 0.10236836969852448,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Balance depletion indicator (No) contributed towards a lower model fraud score.",
+                "importance_rank": 1
+            },
+            {
+                "feature": "expected_balance",
+                "feature_name": "Expected remaining balance",
+                "feature_value": 48500.0,
+                "formatted_value": "48,500.00",
+                "shap_value": -0.059335656464099884,
+                "absolute_shap_value": 0.059335656464099884,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Expected remaining balance (48,500.00) contributed towards a lower model fraud score.",
+                "importance_rank": 2
+            },
+            {
+                "feature": "type_PAYMENT",
+                "feature_name": "Payment transaction indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": -0.05551472306251526,
+                "absolute_shap_value": 0.05551472306251526,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Payment transaction indicator (Yes) contributed towards a lower model fraud score.",
+                "importance_rank": 3
+            }
+        ],
+        "all_feature_contributions": [
+            {
+                "feature": "balance_depletion",
+                "feature_name": "Balance depletion indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": -0.10236836969852448,
+                "absolute_shap_value": 0.10236836969852448,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Balance depletion indicator (No) contributed towards a lower model fraud score.",
+                "importance_rank": 1
+            },
+            {
+                "feature": "expected_balance",
+                "feature_name": "Expected remaining balance",
+                "feature_value": 48500.0,
+                "formatted_value": "48,500.00",
+                "shap_value": -0.059335656464099884,
+                "absolute_shap_value": 0.059335656464099884,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Expected remaining balance (48,500.00) contributed towards a lower model fraud score.",
+                "importance_rank": 2
+            },
+            {
+                "feature": "type_PAYMENT",
+                "feature_name": "Payment transaction indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": -0.05551472306251526,
+                "absolute_shap_value": 0.05551472306251526,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Payment transaction indicator (Yes) contributed towards a lower model fraud score.",
+                "importance_rank": 3
+            },
+            {
+                "feature": "amount_balance_ratio",
+                "feature_name": "Amount-to-balance ratio",
+                "feature_value": 0.029999999329447746,
+                "formatted_value": "0.0300",
+                "shap_value": 0.013506533578038216,
+                "absolute_shap_value": 0.013506533578038216,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Amount-to-balance ratio (0.0300) contributed towards a higher model fraud score.",
+                "importance_rank": 4
+            },
+            {
+                "feature": "insufficient_balance",
+                "feature_name": "Insufficient balance indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.011000723578035831,
+                "absolute_shap_value": 0.011000723578035831,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Insufficient balance indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 5
+            },
+            {
+                "feature": "transaction_hour",
+                "feature_name": "Transaction hour",
+                "feature_value": 0.0,
+                "formatted_value": "00:00 (simulated hour)",
+                "shap_value": 0.007372748106718063,
+                "absolute_shap_value": 0.007372748106718063,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Transaction hour (00:00 (simulated hour)) contributed towards a higher model fraud score.",
+                "importance_rank": 6
+            },
+            {
+                "feature": "type_CASH_OUT",
+                "feature_name": "Cash-out transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": -0.0045383647084236145,
+                "absolute_shap_value": 0.0045383647084236145,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Cash-out transaction indicator (No) contributed towards a lower model fraud score.",
+                "importance_rank": 7
+            },
+            {
+                "feature": "amount",
+                "feature_name": "Transaction amount",
+                "feature_value": 1500.0,
+                "formatted_value": "1,500.00",
+                "shap_value": -0.004074131604284048,
+                "absolute_shap_value": 0.004074131604284048,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Transaction amount (1,500.00) contributed towards a lower model fraud score.",
+                "importance_rank": 8
+            },
+            {
+                "feature": "oldbalanceOrg",
+                "feature_name": "Sender's available balance",
+                "feature_value": 50000.0,
+                "formatted_value": "50,000.00",
+                "shap_value": -0.0013621370308101177,
+                "absolute_shap_value": 0.0013621370308101177,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Sender's available balance (50,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 9
+            },
+            {
+                "feature": "log_balance",
+                "feature_name": "Log-transformed sender balance",
+                "feature_value": 10.819798469543457,
+                "formatted_value": "10.8198",
+                "shap_value": 0.0001363262126687914,
+                "absolute_shap_value": 0.0001363262126687914,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Log-transformed sender balance (10.8198) contributed towards a higher model fraud score.",
+                "importance_rank": 10
+            },
+            {
+                "feature": "type_TRANSFER",
+                "feature_name": "Transfer transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": -3.0472525395452976e-05,
+                "absolute_shap_value": 3.0472525395452976e-05,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Transfer transaction indicator (No) contributed towards a lower model fraud score.",
+                "importance_rank": 11
+            },
+            {
+                "feature": "type_CASH_IN",
+                "feature_name": "Cash-in transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 9.94526772046811e-07,
+                "absolute_shap_value": 9.94526772046811e-07,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Cash-in transaction indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 12
+            },
+            {
+                "feature": "zero_balance",
+                "feature_name": "Zero sender balance indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Zero sender balance indicator (No) had negligible contribution to this prediction.",
+                "importance_rank": 13
+            },
+            {
+                "feature": "log_amount",
+                "feature_name": "Log-transformed transaction amount",
+                "feature_value": 7.313886642456055,
+                "formatted_value": "7.3139",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Log-transformed transaction amount (7.3139) had negligible contribution to this prediction.",
+                "importance_rank": 14
+            },
+            {
+                "feature": "is_night",
+                "feature_name": "Night-time transaction indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Night-time transaction indicator (Yes) had negligible contribution to this prediction.",
+                "importance_rank": 15
+            },
+            {
+                "feature": "type_DEBIT",
+                "feature_name": "Debit transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Debit transaction indicator (No) had negligible contribution to this prediction.",
+                "importance_rank": 16
+            }
+        ],
+        "business_rules": {
+            "summary": "No configured business risk rules were triggered. This does not establish that the transaction is safe.",
+            "triggered_rule_count": 0,
+            "business_rule_score": 0,
+            "rules": []
+        },
+        "hybrid_decision": {
+            "summary": "The hybrid risk engine assigned 0 machine learning points and 0 business rule points. The combined score before capping was 0. The final risk score was 0 out of 100, resulting in a LOW risk level and a simulated ALLOW decision.",
+            "ml_risk_points": 0,
+            "business_rule_points": 0,
+            "raw_risk_score": 0,
+            "risk_score": 0,
+            "risk_level": "LOW",
+            "decision": "ALLOW",
+            "recommendation": "Under the demonstration policy, this transaction would be allowed. This does not guarantee legitimacy.",
+            "reason_codes": [
+                "ML_LEGITIMATE",
+                "NO_BUSINESS_RULE_MATCH",
+                "POLICY_ALLOW"
+            ],
+            "score_is_probability": false,
+            "simulated_decision": true
+        },
+        "explanation_method": "DETERMINISTIC_PYTHON_AND_SHAP",
+        "generative_ai_used": false,
+        "score_calibrated": false,
+        "causal_explanation": false,
+        "production_ready": false,
+        "limitations": [
+            "This system is an educational fraud detection prototype.",
+            "Model scores are not calibrated fraud probabilities.",
+            "SHAP contributions explain model output, not causation.",
+            "Correlated features may share model contributions.",
+            "Business rules are demonstration policies.",
+            "Model classifications do not establish actual fraud.",
+            "Hybrid decisions are simulated and do not execute payments.",
+            "No transaction history or customer behaviour data is assessed."
+        ],
+        "human_readable_explanation": "===========================================================================\nFRAUDSHIELD AI 2.0 - TRANSACTION EXPLANATION\n===========================================================================\n\nTransaction ID: WATERFALL1001\nTransaction type: PAYMENT\nAmount: 1,500.00\n\n1. MACHINE LEARNING ASSESSMENT\nThe machine learning model produced a fraud score of 0.45133752, which is below the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as LEGITIMATE by the model. This classification does not guarantee safety.\n\n2. FEATURES INCREASING MODEL OUTPUT\n- Amount-to-balance ratio (0.0300) contributed towards a higher model fraud score.\n  SHAP contribution: +0.01350653 raw log-odds\n- Insufficient balance indicator (No) contributed towards a higher model fraud score.\n  SHAP contribution: +0.01100072 raw log-odds\n- Transaction hour (00:00 (simulated hour)) contributed towards a higher model fraud score.\n  SHAP contribution: +0.00737275 raw log-odds\n\n3. FEATURES DECREASING MODEL OUTPUT\n- Balance depletion indicator (No) contributed towards a lower model fraud score.\n  SHAP contribution: -0.10236837 raw log-odds\n- Expected remaining balance (48,500.00) contributed towards a lower model fraud score.\n  SHAP contribution: -0.05933566 raw log-odds\n- Payment transaction indicator (Yes) contributed towards a lower model fraud score.\n  SHAP contribution: -0.05551472 raw log-odds\n\n4. BUSINESS RULE ASSESSMENT\nNo configured business risk rules were triggered. This does not establish that the transaction is safe.\n\n5. HYBRID RISK DECISION\nThe hybrid risk engine assigned 0 machine learning points and 0 business rule points. The combined score before capping was 0. The final risk score was 0 out of 100, resulting in a LOW risk level and a simulated ALLOW decision.\n\n6. DEMONSTRATION RECOMMENDATION\nUnder the demonstration policy, this transaction would be allowed. This does not guarantee legitimacy.\n\n7. IMPORTANT LIMITATIONS\n- This system is an educational fraud detection prototype.\n- Model scores are not calibrated fraud probabilities.\n- SHAP contributions explain model output, not causation.\n- Correlated features may share model contributions.\n- Business rules are demonstration policies.\n- Model classifications do not establish actual fraud.\n- Hybrid decisions are simulated and do not execute payments.\n- No transaction history or customer behaviour data is assessed.\n===========================================================================",
+        "total_explanation_time_ms": 60.60590000561206,
+        "scenario": "Routine Payment",
+        "synthetic_transaction": true,
+        "ground_truth_available": false
+    },
+    {
+        "formatter_version": "1.0.0",
+        "transaction_id": "WATERFALL1002",
+        "transaction": {
+            "transaction_id": "WATERFALL1002",
+            "step": 48,
+            "type": "TRANSFER",
+            "amount": 250000.0,
+            "oldbalanceOrg": 250000.0,
+            "oldbalanceDest": 10000.0
+        },
+        "model_prediction": {
+            "transaction_id": "WATERFALL1002",
+            "model_name": "XGBoost",
+            "model_version": "1.0.0",
+            "fraud_score": 0.54865562915802,
+            "classification_threshold": 0.548647403717041,
+            "predicted_label": 1,
+            "predicted_class": "FRAUD",
+            "threshold_margin": 8.225440979003906e-06,
+            "feature_count": 16,
+            "feature_generation_time_ms": 18.992699995578732,
+            "model_inference_time_ms": 4.536399996140972,
+            "total_prediction_time_ms": 23.55139999417588,
+            "score_calibrated": false,
+            "production_ready": false
+        },
+        "model_summary": "The machine learning model produced a fraud score of 0.54865563, which meets or exceeds the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as FRAUD by the model. This classification does not confirm actual fraud.",
+        "shap_summary": {
+            "output_space": "raw_log_odds",
+            "base_value": -6.132473208708689e-05,
+            "original_raw_margin": 0.19524043798446655,
+            "reconstructed_raw_margin": 0.19524044973138643,
+            "reconstructed_score": 0.5486556524782262,
+            "margin_reconstruction_error": 1.174691988126142e-08,
+            "score_reconstruction_error": 2.3320206210541983e-08,
+            "total_features": 16,
+            "increasing_feature_count": 9,
+            "decreasing_feature_count": 3,
+            "negligible_feature_count": 4
+        },
+        "top_increasing_features": [
+            {
+                "feature": "balance_depletion",
+                "feature_name": "Balance depletion indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": 0.06187881529331207,
+                "absolute_shap_value": 0.06187881529331207,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Balance depletion indicator (Yes) contributed towards a higher model fraud score.",
+                "importance_rank": 1
+            },
+            {
+                "feature": "amount_balance_ratio",
+                "feature_name": "Amount-to-balance ratio",
+                "feature_value": 1.0,
+                "formatted_value": "1.0000",
+                "shap_value": 0.05494280532002449,
+                "absolute_shap_value": 0.05494280532002449,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Amount-to-balance ratio (1.0000) contributed towards a higher model fraud score.",
+                "importance_rank": 2
+            },
+            {
+                "feature": "expected_balance",
+                "feature_name": "Expected remaining balance",
+                "feature_value": 0.0,
+                "formatted_value": "0.00",
+                "shap_value": 0.045125268399715424,
+                "absolute_shap_value": 0.045125268399715424,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Expected remaining balance (0.00) contributed towards a higher model fraud score.",
+                "importance_rank": 3
+            }
+        ],
+        "top_decreasing_features": [
+            {
+                "feature": "amount",
+                "feature_name": "Transaction amount",
+                "feature_value": 250000.0,
+                "formatted_value": "250,000.00",
+                "shap_value": -0.0011122642317786813,
+                "absolute_shap_value": 0.0011122642317786813,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Transaction amount (250,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 7
+            },
+            {
+                "feature": "oldbalanceOrg",
+                "feature_name": "Sender's available balance",
+                "feature_value": 250000.0,
+                "formatted_value": "250,000.00",
+                "shap_value": -0.0004455568268895149,
+                "absolute_shap_value": 0.0004455568268895149,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Sender's available balance (250,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 8
+            },
+            {
+                "feature": "log_balance",
+                "feature_name": "Log-transformed sender balance",
+                "feature_value": 12.429220199584961,
+                "formatted_value": "12.4292",
+                "shap_value": -0.00011778748012147844,
+                "absolute_shap_value": 0.00011778748012147844,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Log-transformed sender balance (12.4292) contributed towards a lower model fraud score.",
+                "importance_rank": 10
+            }
+        ],
+        "all_feature_contributions": [
+            {
+                "feature": "balance_depletion",
+                "feature_name": "Balance depletion indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": 0.06187881529331207,
+                "absolute_shap_value": 0.06187881529331207,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Balance depletion indicator (Yes) contributed towards a higher model fraud score.",
+                "importance_rank": 1
+            },
+            {
+                "feature": "amount_balance_ratio",
+                "feature_name": "Amount-to-balance ratio",
+                "feature_value": 1.0,
+                "formatted_value": "1.0000",
+                "shap_value": 0.05494280532002449,
+                "absolute_shap_value": 0.05494280532002449,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Amount-to-balance ratio (1.0000) contributed towards a higher model fraud score.",
+                "importance_rank": 2
+            },
+            {
+                "feature": "expected_balance",
+                "feature_name": "Expected remaining balance",
+                "feature_value": 0.0,
+                "formatted_value": "0.00",
+                "shap_value": 0.045125268399715424,
+                "absolute_shap_value": 0.045125268399715424,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Expected remaining balance (0.00) contributed towards a higher model fraud score.",
+                "importance_rank": 3
+            },
+            {
+                "feature": "insufficient_balance",
+                "feature_name": "Insufficient balance indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.030232055112719536,
+                "absolute_shap_value": 0.030232055112719536,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Insufficient balance indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 4
+            },
+            {
+                "feature": "transaction_hour",
+                "feature_name": "Transaction hour",
+                "feature_value": 23.0,
+                "formatted_value": "23:00 (simulated hour)",
+                "shap_value": 0.0023422909434884787,
+                "absolute_shap_value": 0.0023422909434884787,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Transaction hour (23:00 (simulated hour)) contributed towards a higher model fraud score.",
+                "importance_rank": 5
+            },
+            {
+                "feature": "type_TRANSFER",
+                "feature_name": "Transfer transaction indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": 0.002312746597453952,
+                "absolute_shap_value": 0.002312746597453952,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Transfer transaction indicator (Yes) contributed towards a higher model fraud score.",
+                "importance_rank": 6
+            },
+            {
+                "feature": "amount",
+                "feature_name": "Transaction amount",
+                "feature_value": 250000.0,
+                "formatted_value": "250,000.00",
+                "shap_value": -0.0011122642317786813,
+                "absolute_shap_value": 0.0011122642317786813,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Transaction amount (250,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 7
+            },
+            {
+                "feature": "oldbalanceOrg",
+                "feature_name": "Sender's available balance",
+                "feature_value": 250000.0,
+                "formatted_value": "250,000.00",
+                "shap_value": -0.0004455568268895149,
+                "absolute_shap_value": 0.0004455568268895149,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Sender's available balance (250,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 8
+            },
+            {
+                "feature": "type_CASH_OUT",
+                "feature_name": "Cash-out transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.00013948041305411607,
+                "absolute_shap_value": 0.00013948041305411607,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Cash-out transaction indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 9
+            },
+            {
+                "feature": "log_balance",
+                "feature_name": "Log-transformed sender balance",
+                "feature_value": 12.429220199584961,
+                "formatted_value": "12.4292",
+                "shap_value": -0.00011778748012147844,
+                "absolute_shap_value": 0.00011778748012147844,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Log-transformed sender balance (12.4292) contributed towards a lower model fraud score.",
+                "importance_rank": 10
+            },
+            {
+                "feature": "type_PAYMENT",
+                "feature_name": "Payment transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 3.0209403121261857e-06,
+                "absolute_shap_value": 3.0209403121261857e-06,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Payment transaction indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 11
+            },
+            {
+                "feature": "type_CASH_IN",
+                "feature_name": "Cash-in transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 8.999821830002475e-07,
+                "absolute_shap_value": 8.999821830002475e-07,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Cash-in transaction indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 12
+            },
+            {
+                "feature": "zero_balance",
+                "feature_name": "Zero sender balance indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Zero sender balance indicator (No) had negligible contribution to this prediction.",
+                "importance_rank": 13
+            },
+            {
+                "feature": "log_amount",
+                "feature_name": "Log-transformed transaction amount",
+                "feature_value": 12.429220199584961,
+                "formatted_value": "12.4292",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Log-transformed transaction amount (12.4292) had negligible contribution to this prediction.",
+                "importance_rank": 14
+            },
+            {
+                "feature": "is_night",
+                "feature_name": "Night-time transaction indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Night-time transaction indicator (Yes) had negligible contribution to this prediction.",
+                "importance_rank": 15
+            },
+            {
+                "feature": "type_DEBIT",
+                "feature_name": "Debit transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Debit transaction indicator (No) had negligible contribution to this prediction.",
+                "importance_rank": 16
+            }
+        ],
+        "business_rules": {
+            "summary": "4 business risk rule(s) were triggered. The combined business rule score was 65 out of 100. Overlapping rules were not counted multiple times.",
+            "triggered_rule_count": 4,
+            "business_rule_score": 65,
+            "rules": [
+                {
+                    "rule_id": "BR001",
+                    "rule_name": "HIGH_VALUE_TRANSACTION",
+                    "severity": "MEDIUM",
+                    "reason": "Outgoing transaction amount 250,000.00 meets or exceeds the configured high-value limit of 100,000.00.",
+                    "configured_points": 20,
+                    "counted_points": 20,
+                    "counted_in_score": true,
+                    "scoring_group": "AMOUNT",
+                    "description": "Outgoing transaction amount 250,000.00 meets or exceeds the configured high-value limit of 100,000.00. This rule contributed 20 points to the business rule score."
+                },
+                {
+                    "rule_id": "BR002",
+                    "rule_name": "LARGE_BALANCE_UTILIZATION",
+                    "severity": "HIGH",
+                    "reason": "Outgoing transaction uses at least 80% of the available sender balance.",
+                    "configured_points": 25,
+                    "counted_points": 0,
+                    "counted_in_score": false,
+                    "scoring_group": "BALANCE",
+                    "description": "Outgoing transaction uses at least 80% of the available sender balance. This rule was triggered but its points were not added because a higher-priority rule in the same scoring group was counted."
+                },
+                {
+                    "rule_id": "BR003",
+                    "rule_name": "BALANCE_DEPLETION",
+                    "severity": "HIGH",
+                    "reason": "Outgoing transaction would consume the entire available sender balance.",
+                    "configured_points": 30,
+                    "counted_points": 30,
+                    "counted_in_score": true,
+                    "scoring_group": "BALANCE",
+                    "description": "Outgoing transaction would consume the entire available sender balance. This rule contributed 30 points to the business rule score."
+                },
+                {
+                    "rule_id": "BR005",
+                    "rule_name": "HIGH_VALUE_NIGHT_TRANSACTION",
+                    "severity": "MEDIUM",
+                    "reason": "High-value outgoing transaction occurred during the configured simulated night period.",
+                    "configured_points": 15,
+                    "counted_points": 15,
+                    "counted_in_score": true,
+                    "scoring_group": "TIME",
+                    "description": "High-value outgoing transaction occurred during the configured simulated night period. This rule contributed 15 points to the business rule score."
+                }
+            ]
+        },
+        "hybrid_decision": {
+            "summary": "The hybrid risk engine assigned 70 machine learning points and 65 business rule points. The combined score before capping was 135. The final risk score was 100 out of 100, resulting in a HIGH risk level and a simulated BLOCK decision.",
+            "ml_risk_points": 70,
+            "business_rule_points": 65,
+            "raw_risk_score": 135,
+            "risk_score": 100,
+            "risk_level": "HIGH",
+            "decision": "BLOCK",
+            "recommendation": "Under the demonstration policy, this transaction would be blocked and referred for further investigation.",
+            "reason_codes": [
+                "ML_FRAUD_DETECTED",
+                "BR001",
+                "BR002",
+                "BR003",
+                "BR005",
+                "POLICY_BLOCK"
+            ],
+            "score_is_probability": false,
+            "simulated_decision": true
+        },
+        "explanation_method": "DETERMINISTIC_PYTHON_AND_SHAP",
+        "generative_ai_used": false,
+        "score_calibrated": false,
+        "causal_explanation": false,
+        "production_ready": false,
+        "limitations": [
+            "This system is an educational fraud detection prototype.",
+            "Model scores are not calibrated fraud probabilities.",
+            "SHAP contributions explain model output, not causation.",
+            "Correlated features may share model contributions.",
+            "Business rules are demonstration policies.",
+            "Model classifications do not establish actual fraud.",
+            "Hybrid decisions are simulated and do not execute payments.",
+            "No transaction history or customer behaviour data is assessed."
+        ],
+        "human_readable_explanation": "===========================================================================\nFRAUDSHIELD AI 2.0 - TRANSACTION EXPLANATION\n===========================================================================\n\nTransaction ID: WATERFALL1002\nTransaction type: TRANSFER\nAmount: 250,000.00\n\n1. MACHINE LEARNING ASSESSMENT\nThe machine learning model produced a fraud score of 0.54865563, which meets or exceeds the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as FRAUD by the model. This classification does not confirm actual fraud.\n\n2. FEATURES INCREASING MODEL OUTPUT\n- Balance depletion indicator (Yes) contributed towards a higher model fraud score.\n  SHAP contribution: +0.06187882 raw log-odds\n- Amount-to-balance ratio (1.0000) contributed towards a higher model fraud score.\n  SHAP contribution: +0.05494281 raw log-odds\n- Expected remaining balance (0.00) contributed towards a higher model fraud score.\n  SHAP contribution: +0.04512527 raw log-odds\n\n3. FEATURES DECREASING MODEL OUTPUT\n- Transaction amount (250,000.00) contributed towards a lower model fraud score.\n  SHAP contribution: -0.00111226 raw log-odds\n- Sender's available balance (250,000.00) contributed towards a lower model fraud score.\n  SHAP contribution: -0.00044556 raw log-odds\n- Log-transformed sender balance (12.4292) contributed towards a lower model fraud score.\n  SHAP contribution: -0.00011779 raw log-odds\n\n4. BUSINESS RULE ASSESSMENT\n4 business risk rule(s) were triggered. The combined business rule score was 65 out of 100. Overlapping rules were not counted multiple times.\n- BR001: Outgoing transaction amount 250,000.00 meets or exceeds the configured high-value limit of 100,000.00. This rule contributed 20 points to the business rule score.\n- BR002: Outgoing transaction uses at least 80% of the available sender balance. This rule was triggered but its points were not added because a higher-priority rule in the same scoring group was counted.\n- BR003: Outgoing transaction would consume the entire available sender balance. This rule contributed 30 points to the business rule score.\n- BR005: High-value outgoing transaction occurred during the configured simulated night period. This rule contributed 15 points to the business rule score.\n\n5. HYBRID RISK DECISION\nThe hybrid risk engine assigned 70 machine learning points and 65 business rule points. The combined score before capping was 135. The final risk score was 100 out of 100, resulting in a HIGH risk level and a simulated BLOCK decision.\n\n6. DEMONSTRATION RECOMMENDATION\nUnder the demonstration policy, this transaction would be blocked and referred for further investigation.\n\n7. IMPORTANT LIMITATIONS\n- This system is an educational fraud detection prototype.\n- Model scores are not calibrated fraud probabilities.\n- SHAP contributions explain model output, not causation.\n- Correlated features may share model contributions.\n- Business rules are demonstration policies.\n- Model classifications do not establish actual fraud.\n- Hybrid decisions are simulated and do not execute payments.\n- No transaction history or customer behaviour data is assessed.\n===========================================================================",
+        "total_explanation_time_ms": 55.97479999414645,
+        "scenario": "Full Balance Transfer",
+        "synthetic_transaction": true,
+        "ground_truth_available": false
+    },
+    {
+        "formatter_version": "1.0.0",
+        "transaction_id": "WATERFALL1003",
+        "transaction": {
+            "transaction_id": "WATERFALL1003",
+            "step": 12,
+            "type": "CASH_OUT",
+            "amount": 90000.0,
+            "oldbalanceOrg": 100000.0,
+            "oldbalanceDest": 50000.0
+        },
+        "model_prediction": {
+            "transaction_id": "WATERFALL1003",
+            "model_name": "XGBoost",
+            "model_version": "1.0.0",
+            "fraud_score": 0.4522571563720703,
+            "classification_threshold": 0.548647403717041,
+            "predicted_label": 0,
+            "predicted_class": "LEGITIMATE",
+            "threshold_margin": -0.0963902473449707,
+            "feature_count": 16,
+            "feature_generation_time_ms": 19.552100005967077,
+            "model_inference_time_ms": 4.042599997774232,
+            "total_prediction_time_ms": 23.607600000104867,
+            "score_calibrated": false,
+            "production_ready": false
+        },
+        "model_summary": "The machine learning model produced a fraud score of 0.45225716, which is below the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as LEGITIMATE by the model. This classification does not guarantee safety.",
+        "shap_summary": {
+            "output_space": "raw_log_odds",
+            "base_value": -6.132473208708689e-05,
+            "original_raw_margin": -0.19155490398406982,
+            "reconstructed_raw_margin": -0.19155492182107992,
+            "reconstructed_score": 0.4522571671370413,
+            "margin_reconstruction_error": 1.783701009117067e-08,
+            "score_reconstruction_error": 1.076497097018958e-08,
+            "total_features": 16,
+            "increasing_feature_count": 5,
+            "decreasing_feature_count": 7,
+            "negligible_feature_count": 4
+        },
+        "top_increasing_features": [
+            {
+                "feature": "amount_balance_ratio",
+                "feature_name": "Amount-to-balance ratio",
+                "feature_value": 0.8999999761581421,
+                "formatted_value": "0.9000",
+                "shap_value": 0.02290879748761654,
+                "absolute_shap_value": 0.02290879748761654,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Amount-to-balance ratio (0.9000) contributed towards a higher model fraud score.",
+                "importance_rank": 3
+            },
+            {
+                "feature": "insufficient_balance",
+                "feature_name": "Insufficient balance indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.011359849013388157,
+                "absolute_shap_value": 0.011359849013388157,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Insufficient balance indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 4
+            },
+            {
+                "feature": "type_CASH_OUT",
+                "feature_name": "Cash-out transaction indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": 0.0022571652662009,
+                "absolute_shap_value": 0.0022571652662009,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Cash-out transaction indicator (Yes) contributed towards a higher model fraud score.",
+                "importance_rank": 6
+            }
+        ],
+        "top_decreasing_features": [
+            {
+                "feature": "expected_balance",
+                "feature_name": "Expected remaining balance",
+                "feature_value": 10000.0,
+                "formatted_value": "10,000.00",
+                "shap_value": -0.1224319264292717,
+                "absolute_shap_value": 0.1224319264292717,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Expected remaining balance (10,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 1
+            },
+            {
+                "feature": "balance_depletion",
+                "feature_name": "Balance depletion indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": -0.10164555162191391,
+                "absolute_shap_value": 0.10164555162191391,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Balance depletion indicator (No) contributed towards a lower model fraud score.",
+                "importance_rank": 2
+            },
+            {
+                "feature": "amount",
+                "feature_name": "Transaction amount",
+                "feature_value": 90000.0,
+                "formatted_value": "90,000.00",
+                "shap_value": -0.002752418164163828,
+                "absolute_shap_value": 0.002752418164163828,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Transaction amount (90,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 5
+            }
+        ],
+        "all_feature_contributions": [
+            {
+                "feature": "expected_balance",
+                "feature_name": "Expected remaining balance",
+                "feature_value": 10000.0,
+                "formatted_value": "10,000.00",
+                "shap_value": -0.1224319264292717,
+                "absolute_shap_value": 0.1224319264292717,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Expected remaining balance (10,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 1
+            },
+            {
+                "feature": "balance_depletion",
+                "feature_name": "Balance depletion indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": -0.10164555162191391,
+                "absolute_shap_value": 0.10164555162191391,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Balance depletion indicator (No) contributed towards a lower model fraud score.",
+                "importance_rank": 2
+            },
+            {
+                "feature": "amount_balance_ratio",
+                "feature_name": "Amount-to-balance ratio",
+                "feature_value": 0.8999999761581421,
+                "formatted_value": "0.9000",
+                "shap_value": 0.02290879748761654,
+                "absolute_shap_value": 0.02290879748761654,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Amount-to-balance ratio (0.9000) contributed towards a higher model fraud score.",
+                "importance_rank": 3
+            },
+            {
+                "feature": "insufficient_balance",
+                "feature_name": "Insufficient balance indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.011359849013388157,
+                "absolute_shap_value": 0.011359849013388157,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Insufficient balance indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 4
+            },
+            {
+                "feature": "amount",
+                "feature_name": "Transaction amount",
+                "feature_value": 90000.0,
+                "formatted_value": "90,000.00",
+                "shap_value": -0.002752418164163828,
+                "absolute_shap_value": 0.002752418164163828,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Transaction amount (90,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 5
+            },
+            {
+                "feature": "type_CASH_OUT",
+                "feature_name": "Cash-out transaction indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": 0.0022571652662009,
+                "absolute_shap_value": 0.0022571652662009,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Cash-out transaction indicator (Yes) contributed towards a higher model fraud score.",
+                "importance_rank": 6
+            },
+            {
+                "feature": "oldbalanceOrg",
+                "feature_name": "Sender's available balance",
+                "feature_value": 100000.0,
+                "formatted_value": "100,000.00",
+                "shap_value": -0.0009437855333089828,
+                "absolute_shap_value": 0.0009437855333089828,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Sender's available balance (100,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 7
+            },
+            {
+                "feature": "transaction_hour",
+                "feature_name": "Transaction hour",
+                "feature_value": 11.0,
+                "formatted_value": "11:00 (simulated hour)",
+                "shap_value": -0.00015015875396784395,
+                "absolute_shap_value": 0.00015015875396784395,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Transaction hour (11:00 (simulated hour)) contributed towards a lower model fraud score.",
+                "importance_rank": 8
+            },
+            {
+                "feature": "log_balance",
+                "feature_name": "Log-transformed sender balance",
+                "feature_value": 11.512935638427734,
+                "formatted_value": "11.5129",
+                "shap_value": -8.158967102644965e-05,
+                "absolute_shap_value": 8.158967102644965e-05,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Log-transformed sender balance (11.5129) contributed towards a lower model fraud score.",
+                "importance_rank": 9
+            },
+            {
+                "feature": "type_TRANSFER",
+                "feature_name": "Transfer transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": -1.615100700291805e-05,
+                "absolute_shap_value": 1.615100700291805e-05,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Transfer transaction indicator (No) contributed towards a lower model fraud score.",
+                "importance_rank": 10
+            },
+            {
+                "feature": "type_PAYMENT",
+                "feature_name": "Payment transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 1.177797685159021e-06,
+                "absolute_shap_value": 1.177797685159021e-06,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Payment transaction indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 11
+            },
+            {
+                "feature": "type_CASH_IN",
+                "feature_name": "Cash-in transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 9.94526772046811e-07,
+                "absolute_shap_value": 9.94526772046811e-07,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Cash-in transaction indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 12
+            },
+            {
+                "feature": "zero_balance",
+                "feature_name": "Zero sender balance indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Zero sender balance indicator (No) had negligible contribution to this prediction.",
+                "importance_rank": 13
+            },
+            {
+                "feature": "log_amount",
+                "feature_name": "Log-transformed transaction amount",
+                "feature_value": 11.407575607299805,
+                "formatted_value": "11.4076",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Log-transformed transaction amount (11.4076) had negligible contribution to this prediction.",
+                "importance_rank": 14
+            },
+            {
+                "feature": "is_night",
+                "feature_name": "Night-time transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Night-time transaction indicator (No) had negligible contribution to this prediction.",
+                "importance_rank": 15
+            },
+            {
+                "feature": "type_DEBIT",
+                "feature_name": "Debit transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Debit transaction indicator (No) had negligible contribution to this prediction.",
+                "importance_rank": 16
+            }
+        ],
+        "business_rules": {
+            "summary": "1 business risk rule(s) were triggered. The combined business rule score was 25 out of 100. Overlapping rules were not counted multiple times.",
+            "triggered_rule_count": 1,
+            "business_rule_score": 25,
+            "rules": [
+                {
+                    "rule_id": "BR002",
+                    "rule_name": "LARGE_BALANCE_UTILIZATION",
+                    "severity": "HIGH",
+                    "reason": "Outgoing transaction uses at least 80% of the available sender balance.",
+                    "configured_points": 25,
+                    "counted_points": 25,
+                    "counted_in_score": true,
+                    "scoring_group": "BALANCE",
+                    "description": "Outgoing transaction uses at least 80% of the available sender balance. This rule contributed 25 points to the business rule score."
+                }
+            ]
+        },
+        "hybrid_decision": {
+            "summary": "The hybrid risk engine assigned 0 machine learning points and 25 business rule points. The combined score before capping was 25. The final risk score was 25 out of 100, resulting in a MEDIUM risk level and a simulated REVIEW decision.",
+            "ml_risk_points": 0,
+            "business_rule_points": 25,
+            "raw_risk_score": 25,
+            "risk_score": 25,
+            "risk_level": "MEDIUM",
+            "decision": "REVIEW",
+            "recommendation": "Under the demonstration policy, this transaction would be referred for manual review.",
+            "reason_codes": [
+                "ML_LEGITIMATE",
+                "BR002",
+                "POLICY_REVIEW"
+            ],
+            "score_is_probability": false,
+            "simulated_decision": true
+        },
+        "explanation_method": "DETERMINISTIC_PYTHON_AND_SHAP",
+        "generative_ai_used": false,
+        "score_calibrated": false,
+        "causal_explanation": false,
+        "production_ready": false,
+        "limitations": [
+            "This system is an educational fraud detection prototype.",
+            "Model scores are not calibrated fraud probabilities.",
+            "SHAP contributions explain model output, not causation.",
+            "Correlated features may share model contributions.",
+            "Business rules are demonstration policies.",
+            "Model classifications do not establish actual fraud.",
+            "Hybrid decisions are simulated and do not execute payments.",
+            "No transaction history or customer behaviour data is assessed."
+        ],
+        "human_readable_explanation": "===========================================================================\nFRAUDSHIELD AI 2.0 - TRANSACTION EXPLANATION\n===========================================================================\n\nTransaction ID: WATERFALL1003\nTransaction type: CASH_OUT\nAmount: 90,000.00\n\n1. MACHINE LEARNING ASSESSMENT\nThe machine learning model produced a fraud score of 0.45225716, which is below the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as LEGITIMATE by the model. This classification does not guarantee safety.\n\n2. FEATURES INCREASING MODEL OUTPUT\n- Amount-to-balance ratio (0.9000) contributed towards a higher model fraud score.\n  SHAP contribution: +0.02290880 raw log-odds\n- Insufficient balance indicator (No) contributed towards a higher model fraud score.\n  SHAP contribution: +0.01135985 raw log-odds\n- Cash-out transaction indicator (Yes) contributed towards a higher model fraud score.\n  SHAP contribution: +0.00225717 raw log-odds\n\n3. FEATURES DECREASING MODEL OUTPUT\n- Expected remaining balance (10,000.00) contributed towards a lower model fraud score.\n  SHAP contribution: -0.12243193 raw log-odds\n- Balance depletion indicator (No) contributed towards a lower model fraud score.\n  SHAP contribution: -0.10164555 raw log-odds\n- Transaction amount (90,000.00) contributed towards a lower model fraud score.\n  SHAP contribution: -0.00275242 raw log-odds\n\n4. BUSINESS RULE ASSESSMENT\n1 business risk rule(s) were triggered. The combined business rule score was 25 out of 100. Overlapping rules were not counted multiple times.\n- BR002: Outgoing transaction uses at least 80% of the available sender balance. This rule contributed 25 points to the business rule score.\n\n5. HYBRID RISK DECISION\nThe hybrid risk engine assigned 0 machine learning points and 25 business rule points. The combined score before capping was 25. The final risk score was 25 out of 100, resulting in a MEDIUM risk level and a simulated REVIEW decision.\n\n6. DEMONSTRATION RECOMMENDATION\nUnder the demonstration policy, this transaction would be referred for manual review.\n\n7. IMPORTANT LIMITATIONS\n- This system is an educational fraud detection prototype.\n- Model scores are not calibrated fraud probabilities.\n- SHAP contributions explain model output, not causation.\n- Correlated features may share model contributions.\n- Business rules are demonstration policies.\n- Model classifications do not establish actual fraud.\n- Hybrid decisions are simulated and do not execute payments.\n- No transaction history or customer behaviour data is assessed.\n===========================================================================",
+        "total_explanation_time_ms": 57.889999996405095,
+        "scenario": "Large Balance Utilization",
+        "synthetic_transaction": true,
+        "ground_truth_available": false
+    },
+    {
+        "formatter_version": "1.0.0",
+        "transaction_id": "WATERFALL1004",
+        "transaction": {
+            "transaction_id": "WATERFALL1004",
+            "step": 24,
+            "type": "TRANSFER",
+            "amount": 200000.0,
+            "oldbalanceOrg": 100000.0,
+            "oldbalanceDest": 5000.0
+        },
+        "model_prediction": {
+            "transaction_id": "WATERFALL1004",
+            "model_name": "XGBoost",
+            "model_version": "1.0.0",
+            "fraud_score": 0.45134568214416504,
+            "classification_threshold": 0.548647403717041,
+            "predicted_label": 0,
+            "predicted_class": "LEGITIMATE",
+            "threshold_margin": -0.09730172157287598,
+            "feature_count": 16,
+            "feature_generation_time_ms": 20.87049999681767,
+            "model_inference_time_ms": 3.7242000034893863,
+            "total_prediction_time_ms": 24.609799998870585,
+            "score_calibrated": false,
+            "production_ready": false
+        },
+        "model_summary": "The machine learning model produced a fraud score of 0.45134568, which is below the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as LEGITIMATE by the model. This classification does not guarantee safety.",
+        "shap_summary": {
+            "output_space": "raw_log_odds",
+            "base_value": -6.132473208708689e-05,
+            "original_raw_margin": -0.19523495435714722,
+            "reconstructed_raw_margin": -0.19523493966653405,
+            "reconstructed_score": 0.4513457119939766,
+            "margin_reconstruction_error": 1.4690613170387223e-08,
+            "score_reconstruction_error": 2.984981156695099e-08,
+            "total_features": 16,
+            "increasing_feature_count": 7,
+            "decreasing_feature_count": 5,
+            "negligible_feature_count": 4
+        },
+        "top_increasing_features": [
+            {
+                "feature": "balance_depletion",
+                "feature_name": "Balance depletion indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": 0.024382954463362694,
+                "absolute_shap_value": 0.024382954463362694,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Balance depletion indicator (Yes) contributed towards a higher model fraud score.",
+                "importance_rank": 3
+            },
+            {
+                "feature": "expected_balance",
+                "feature_name": "Expected remaining balance",
+                "feature_value": 0.0,
+                "formatted_value": "0.00",
+                "shap_value": 0.011913628317415714,
+                "absolute_shap_value": 0.011913628317415714,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Expected remaining balance (0.00) contributed towards a higher model fraud score.",
+                "importance_rank": 4
+            },
+            {
+                "feature": "transaction_hour",
+                "feature_name": "Transaction hour",
+                "feature_value": 23.0,
+                "formatted_value": "23:00 (simulated hour)",
+                "shap_value": 0.0028526298701763153,
+                "absolute_shap_value": 0.0028526298701763153,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Transaction hour (23:00 (simulated hour)) contributed towards a higher model fraud score.",
+                "importance_rank": 5
+            }
+        ],
+        "top_decreasing_features": [
+            {
+                "feature": "insufficient_balance",
+                "feature_name": "Insufficient balance indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": -0.17767684161663055,
+                "absolute_shap_value": 0.17767684161663055,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Insufficient balance indicator (Yes) contributed towards a lower model fraud score.",
+                "importance_rank": 1
+            },
+            {
+                "feature": "amount_balance_ratio",
+                "feature_name": "Amount-to-balance ratio",
+                "feature_value": 2.0,
+                "formatted_value": "2.0000",
+                "shap_value": -0.05564208701252937,
+                "absolute_shap_value": 0.05564208701252937,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Amount-to-balance ratio (2.0000) contributed towards a lower model fraud score.",
+                "importance_rank": 2
+            },
+            {
+                "feature": "oldbalanceOrg",
+                "feature_name": "Sender's available balance",
+                "feature_value": 100000.0,
+                "formatted_value": "100,000.00",
+                "shap_value": -0.0012486167252063751,
+                "absolute_shap_value": 0.0012486167252063751,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Sender's available balance (100,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 7
+            }
+        ],
+        "all_feature_contributions": [
+            {
+                "feature": "insufficient_balance",
+                "feature_name": "Insufficient balance indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": -0.17767684161663055,
+                "absolute_shap_value": 0.17767684161663055,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Insufficient balance indicator (Yes) contributed towards a lower model fraud score.",
+                "importance_rank": 1
+            },
+            {
+                "feature": "amount_balance_ratio",
+                "feature_name": "Amount-to-balance ratio",
+                "feature_value": 2.0,
+                "formatted_value": "2.0000",
+                "shap_value": -0.05564208701252937,
+                "absolute_shap_value": 0.05564208701252937,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Amount-to-balance ratio (2.0000) contributed towards a lower model fraud score.",
+                "importance_rank": 2
+            },
+            {
+                "feature": "balance_depletion",
+                "feature_name": "Balance depletion indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": 0.024382954463362694,
+                "absolute_shap_value": 0.024382954463362694,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Balance depletion indicator (Yes) contributed towards a higher model fraud score.",
+                "importance_rank": 3
+            },
+            {
+                "feature": "expected_balance",
+                "feature_name": "Expected remaining balance",
+                "feature_value": 0.0,
+                "formatted_value": "0.00",
+                "shap_value": 0.011913628317415714,
+                "absolute_shap_value": 0.011913628317415714,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Expected remaining balance (0.00) contributed towards a higher model fraud score.",
+                "importance_rank": 4
+            },
+            {
+                "feature": "transaction_hour",
+                "feature_name": "Transaction hour",
+                "feature_value": 23.0,
+                "formatted_value": "23:00 (simulated hour)",
+                "shap_value": 0.0028526298701763153,
+                "absolute_shap_value": 0.0028526298701763153,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Transaction hour (23:00 (simulated hour)) contributed towards a higher model fraud score.",
+                "importance_rank": 5
+            },
+            {
+                "feature": "type_TRANSFER",
+                "feature_name": "Transfer transaction indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": 0.002312746597453952,
+                "absolute_shap_value": 0.002312746597453952,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Transfer transaction indicator (Yes) contributed towards a higher model fraud score.",
+                "importance_rank": 6
+            },
+            {
+                "feature": "oldbalanceOrg",
+                "feature_name": "Sender's available balance",
+                "feature_value": 100000.0,
+                "formatted_value": "100,000.00",
+                "shap_value": -0.0012486167252063751,
+                "absolute_shap_value": 0.0012486167252063751,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Sender's available balance (100,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 7
+            },
+            {
+                "feature": "log_balance",
+                "feature_name": "Log-transformed sender balance",
+                "feature_value": 11.512935638427734,
+                "formatted_value": "11.5129",
+                "shap_value": -0.0011469561140984297,
+                "absolute_shap_value": 0.0011469561140984297,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Log-transformed sender balance (11.5129) contributed towards a lower model fraud score.",
+                "importance_rank": 8
+            },
+            {
+                "feature": "amount",
+                "feature_name": "Transaction amount",
+                "feature_value": 200000.0,
+                "formatted_value": "200,000.00",
+                "shap_value": -0.0010478449985384941,
+                "absolute_shap_value": 0.0010478449985384941,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Transaction amount (200,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 9
+            },
+            {
+                "feature": "type_CASH_OUT",
+                "feature_name": "Cash-out transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.00012542493641376495,
+                "absolute_shap_value": 0.00012542493641376495,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Cash-out transaction indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 10
+            },
+            {
+                "feature": "type_PAYMENT",
+                "feature_name": "Payment transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 7.417256711050868e-07,
+                "absolute_shap_value": 7.417256711050868e-07,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Payment transaction indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 11
+            },
+            {
+                "feature": "type_CASH_IN",
+                "feature_name": "Cash-in transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 6.056220627215225e-07,
+                "absolute_shap_value": 6.056220627215225e-07,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Cash-in transaction indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 12
+            },
+            {
+                "feature": "zero_balance",
+                "feature_name": "Zero sender balance indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Zero sender balance indicator (No) had negligible contribution to this prediction.",
+                "importance_rank": 13
+            },
+            {
+                "feature": "log_amount",
+                "feature_name": "Log-transformed transaction amount",
+                "feature_value": 12.206077575683594,
+                "formatted_value": "12.2061",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Log-transformed transaction amount (12.2061) had negligible contribution to this prediction.",
+                "importance_rank": 14
+            },
+            {
+                "feature": "is_night",
+                "feature_name": "Night-time transaction indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Night-time transaction indicator (Yes) had negligible contribution to this prediction.",
+                "importance_rank": 15
+            },
+            {
+                "feature": "type_DEBIT",
+                "feature_name": "Debit transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Debit transaction indicator (No) had negligible contribution to this prediction.",
+                "importance_rank": 16
+            }
+        ],
+        "business_rules": {
+            "summary": "5 business risk rule(s) were triggered. The combined business rule score was 70 out of 100. Overlapping rules were not counted multiple times.",
+            "triggered_rule_count": 5,
+            "business_rule_score": 70,
+            "rules": [
+                {
+                    "rule_id": "BR001",
+                    "rule_name": "HIGH_VALUE_TRANSACTION",
+                    "severity": "MEDIUM",
+                    "reason": "Outgoing transaction amount 200,000.00 meets or exceeds the configured high-value limit of 100,000.00.",
+                    "configured_points": 20,
+                    "counted_points": 20,
+                    "counted_in_score": true,
+                    "scoring_group": "AMOUNT",
+                    "description": "Outgoing transaction amount 200,000.00 meets or exceeds the configured high-value limit of 100,000.00. This rule contributed 20 points to the business rule score."
+                },
+                {
+                    "rule_id": "BR002",
+                    "rule_name": "LARGE_BALANCE_UTILIZATION",
+                    "severity": "HIGH",
+                    "reason": "Outgoing transaction uses at least 80% of the available sender balance.",
+                    "configured_points": 25,
+                    "counted_points": 0,
+                    "counted_in_score": false,
+                    "scoring_group": "BALANCE",
+                    "description": "Outgoing transaction uses at least 80% of the available sender balance. This rule was triggered but its points were not added because a higher-priority rule in the same scoring group was counted."
+                },
+                {
+                    "rule_id": "BR003",
+                    "rule_name": "BALANCE_DEPLETION",
+                    "severity": "HIGH",
+                    "reason": "Outgoing transaction would consume the entire available sender balance.",
+                    "configured_points": 30,
+                    "counted_points": 0,
+                    "counted_in_score": false,
+                    "scoring_group": "BALANCE",
+                    "description": "Outgoing transaction would consume the entire available sender balance. This rule was triggered but its points were not added because a higher-priority rule in the same scoring group was counted."
+                },
+                {
+                    "rule_id": "BR004",
+                    "rule_name": "INSUFFICIENT_BALANCE",
+                    "severity": "HIGH",
+                    "reason": "Transaction amount 200,000.00 exceeds sender balance 100,000.00.",
+                    "configured_points": 35,
+                    "counted_points": 35,
+                    "counted_in_score": true,
+                    "scoring_group": "BALANCE",
+                    "description": "Transaction amount 200,000.00 exceeds sender balance 100,000.00. This rule contributed 35 points to the business rule score."
+                },
+                {
+                    "rule_id": "BR005",
+                    "rule_name": "HIGH_VALUE_NIGHT_TRANSACTION",
+                    "severity": "MEDIUM",
+                    "reason": "High-value outgoing transaction occurred during the configured simulated night period.",
+                    "configured_points": 15,
+                    "counted_points": 15,
+                    "counted_in_score": true,
+                    "scoring_group": "TIME",
+                    "description": "High-value outgoing transaction occurred during the configured simulated night period. This rule contributed 15 points to the business rule score."
+                }
+            ]
+        },
+        "hybrid_decision": {
+            "summary": "The hybrid risk engine assigned 0 machine learning points and 70 business rule points. The combined score before capping was 70. The final risk score was 70 out of 100, resulting in a HIGH risk level and a simulated BLOCK decision.",
+            "ml_risk_points": 0,
+            "business_rule_points": 70,
+            "raw_risk_score": 70,
+            "risk_score": 70,
+            "risk_level": "HIGH",
+            "decision": "BLOCK",
+            "recommendation": "Under the demonstration policy, this transaction would be blocked and referred for further investigation.",
+            "reason_codes": [
+                "ML_LEGITIMATE",
+                "BR001",
+                "BR002",
+                "BR003",
+                "BR004",
+                "BR005",
+                "POLICY_BLOCK"
+            ],
+            "score_is_probability": false,
+            "simulated_decision": true
+        },
+        "explanation_method": "DETERMINISTIC_PYTHON_AND_SHAP",
+        "generative_ai_used": false,
+        "score_calibrated": false,
+        "causal_explanation": false,
+        "production_ready": false,
+        "limitations": [
+            "This system is an educational fraud detection prototype.",
+            "Model scores are not calibrated fraud probabilities.",
+            "SHAP contributions explain model output, not causation.",
+            "Correlated features may share model contributions.",
+            "Business rules are demonstration policies.",
+            "Model classifications do not establish actual fraud.",
+            "Hybrid decisions are simulated and do not execute payments.",
+            "No transaction history or customer behaviour data is assessed."
+        ],
+        "human_readable_explanation": "===========================================================================\nFRAUDSHIELD AI 2.0 - TRANSACTION EXPLANATION\n===========================================================================\n\nTransaction ID: WATERFALL1004\nTransaction type: TRANSFER\nAmount: 200,000.00\n\n1. MACHINE LEARNING ASSESSMENT\nThe machine learning model produced a fraud score of 0.45134568, which is below the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as LEGITIMATE by the model. This classification does not guarantee safety.\n\n2. FEATURES INCREASING MODEL OUTPUT\n- Balance depletion indicator (Yes) contributed towards a higher model fraud score.\n  SHAP contribution: +0.02438295 raw log-odds\n- Expected remaining balance (0.00) contributed towards a higher model fraud score.\n  SHAP contribution: +0.01191363 raw log-odds\n- Transaction hour (23:00 (simulated hour)) contributed towards a higher model fraud score.\n  SHAP contribution: +0.00285263 raw log-odds\n\n3. FEATURES DECREASING MODEL OUTPUT\n- Insufficient balance indicator (Yes) contributed towards a lower model fraud score.\n  SHAP contribution: -0.17767684 raw log-odds\n- Amount-to-balance ratio (2.0000) contributed towards a lower model fraud score.\n  SHAP contribution: -0.05564209 raw log-odds\n- Sender's available balance (100,000.00) contributed towards a lower model fraud score.\n  SHAP contribution: -0.00124862 raw log-odds\n\n4. BUSINESS RULE ASSESSMENT\n5 business risk rule(s) were triggered. The combined business rule score was 70 out of 100. Overlapping rules were not counted multiple times.\n- BR001: Outgoing transaction amount 200,000.00 meets or exceeds the configured high-value limit of 100,000.00. This rule contributed 20 points to the business rule score.\n- BR002: Outgoing transaction uses at least 80% of the available sender balance. This rule was triggered but its points were not added because a higher-priority rule in the same scoring group was counted.\n- BR003: Outgoing transaction would consume the entire available sender balance. This rule was triggered but its points were not added because a higher-priority rule in the same scoring group was counted.\n- BR004: Transaction amount 200,000.00 exceeds sender balance 100,000.00. This rule contributed 35 points to the business rule score.\n- BR005: High-value outgoing transaction occurred during the configured simulated night period. This rule contributed 15 points to the business rule score.\n\n5. HYBRID RISK DECISION\nThe hybrid risk engine assigned 0 machine learning points and 70 business rule points. The combined score before capping was 70. The final risk score was 70 out of 100, resulting in a HIGH risk level and a simulated BLOCK decision.\n\n6. DEMONSTRATION RECOMMENDATION\nUnder the demonstration policy, this transaction would be blocked and referred for further investigation.\n\n7. IMPORTANT LIMITATIONS\n- This system is an educational fraud detection prototype.\n- Model scores are not calibrated fraud probabilities.\n- SHAP contributions explain model output, not causation.\n- Correlated features may share model contributions.\n- Business rules are demonstration policies.\n- Model classifications do not establish actual fraud.\n- Hybrid decisions are simulated and do not execute payments.\n- No transaction history or customer behaviour data is assessed.\n===========================================================================",
+        "total_explanation_time_ms": 55.27599999913946,
+        "scenario": "Insufficient Balance",
+        "synthetic_transaction": true,
+        "ground_truth_available": false
+    },
+    {
+        "formatter_version": "1.0.0",
+        "transaction_id": "WATERFALL1005",
+        "transaction": {
+            "transaction_id": "WATERFALL1005",
+            "step": 15,
+            "type": "CASH_IN",
+            "amount": 10000.0,
+            "oldbalanceOrg": 20000.0,
+            "oldbalanceDest": 5000.0
+        },
+        "model_prediction": {
+            "transaction_id": "WATERFALL1005",
+            "model_name": "XGBoost",
+            "model_version": "1.0.0",
+            "fraud_score": 0.4513375163078308,
+            "classification_threshold": 0.548647403717041,
+            "predicted_label": 0,
+            "predicted_class": "LEGITIMATE",
+            "threshold_margin": -0.0973098874092102,
+            "feature_count": 16,
+            "feature_generation_time_ms": 19.286499998997897,
+            "model_inference_time_ms": 5.706900003133342,
+            "total_prediction_time_ms": 25.011999998241663,
+            "score_calibrated": false,
+            "production_ready": false
+        },
+        "model_summary": "The machine learning model produced a fraud score of 0.45133752, which is below the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as LEGITIMATE by the model. This classification does not guarantee safety.",
+        "shap_summary": {
+            "output_space": "raw_log_odds",
+            "base_value": -6.132473208708689e-05,
+            "original_raw_margin": -0.19526785612106323,
+            "reconstructed_raw_margin": -0.19526785093853505,
+            "reconstructed_score": 0.45133756209789827,
+            "margin_reconstruction_error": 5.182528184377588e-09,
+            "score_reconstruction_error": 4.579006745997205e-08,
+            "total_features": 16,
+            "increasing_feature_count": 5,
+            "decreasing_feature_count": 7,
+            "negligible_feature_count": 4
+        },
+        "top_increasing_features": [
+            {
+                "feature": "amount_balance_ratio",
+                "feature_name": "Amount-to-balance ratio",
+                "feature_value": 0.5,
+                "formatted_value": "0.5000",
+                "shap_value": 0.02232142724096775,
+                "absolute_shap_value": 0.02232142724096775,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Amount-to-balance ratio (0.5000) contributed towards a higher model fraud score.",
+                "importance_rank": 3
+            },
+            {
+                "feature": "insufficient_balance",
+                "feature_name": "Insufficient balance indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.01134477835148573,
+                "absolute_shap_value": 0.01134477835148573,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Insufficient balance indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 4
+            },
+            {
+                "feature": "log_balance",
+                "feature_name": "Log-transformed sender balance",
+                "feature_value": 9.90353775024414,
+                "formatted_value": "9.9035",
+                "shap_value": 0.000175623717950657,
+                "absolute_shap_value": 0.000175623717950657,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Log-transformed sender balance (9.9035) contributed towards a higher model fraud score.",
+                "importance_rank": 9
+            }
+        ],
+        "top_decreasing_features": [
+            {
+                "feature": "expected_balance",
+                "feature_name": "Expected remaining balance",
+                "feature_value": 30000.0,
+                "formatted_value": "30,000.00",
+                "shap_value": -0.12223399430513382,
+                "absolute_shap_value": 0.12223399430513382,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Expected remaining balance (30,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 1
+            },
+            {
+                "feature": "balance_depletion",
+                "feature_name": "Balance depletion indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": -0.10294404625892639,
+                "absolute_shap_value": 0.10294404625892639,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Balance depletion indicator (No) contributed towards a lower model fraud score.",
+                "importance_rank": 2
+            },
+            {
+                "feature": "amount",
+                "feature_name": "Transaction amount",
+                "feature_value": 10000.0,
+                "formatted_value": "10,000.00",
+                "shap_value": -0.0014363136142492294,
+                "absolute_shap_value": 0.0014363136142492294,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Transaction amount (10,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 5
+            }
+        ],
+        "all_feature_contributions": [
+            {
+                "feature": "expected_balance",
+                "feature_name": "Expected remaining balance",
+                "feature_value": 30000.0,
+                "formatted_value": "30,000.00",
+                "shap_value": -0.12223399430513382,
+                "absolute_shap_value": 0.12223399430513382,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Expected remaining balance (30,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 1
+            },
+            {
+                "feature": "balance_depletion",
+                "feature_name": "Balance depletion indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": -0.10294404625892639,
+                "absolute_shap_value": 0.10294404625892639,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Balance depletion indicator (No) contributed towards a lower model fraud score.",
+                "importance_rank": 2
+            },
+            {
+                "feature": "amount_balance_ratio",
+                "feature_name": "Amount-to-balance ratio",
+                "feature_value": 0.5,
+                "formatted_value": "0.5000",
+                "shap_value": 0.02232142724096775,
+                "absolute_shap_value": 0.02232142724096775,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Amount-to-balance ratio (0.5000) contributed towards a higher model fraud score.",
+                "importance_rank": 3
+            },
+            {
+                "feature": "insufficient_balance",
+                "feature_name": "Insufficient balance indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.01134477835148573,
+                "absolute_shap_value": 0.01134477835148573,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Insufficient balance indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 4
+            },
+            {
+                "feature": "amount",
+                "feature_name": "Transaction amount",
+                "feature_value": 10000.0,
+                "formatted_value": "10,000.00",
+                "shap_value": -0.0014363136142492294,
+                "absolute_shap_value": 0.0014363136142492294,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Transaction amount (10,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 5
+            },
+            {
+                "feature": "oldbalanceOrg",
+                "feature_name": "Sender's available balance",
+                "feature_value": 20000.0,
+                "formatted_value": "20,000.00",
+                "shap_value": -0.00108050846029073,
+                "absolute_shap_value": 0.00108050846029073,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Sender's available balance (20,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 6
+            },
+            {
+                "feature": "type_CASH_OUT",
+                "feature_name": "Cash-out transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": -0.0008552622166462243,
+                "absolute_shap_value": 0.0008552622166462243,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Cash-out transaction indicator (No) contributed towards a lower model fraud score.",
+                "importance_rank": 7
+            },
+            {
+                "feature": "type_CASH_IN",
+                "feature_name": "Cash-in transaction indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": -0.0005285737570375204,
+                "absolute_shap_value": 0.0005285737570375204,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Cash-in transaction indicator (Yes) contributed towards a lower model fraud score.",
+                "importance_rank": 8
+            },
+            {
+                "feature": "log_balance",
+                "feature_name": "Log-transformed sender balance",
+                "feature_value": 9.90353775024414,
+                "formatted_value": "9.9035",
+                "shap_value": 0.000175623717950657,
+                "absolute_shap_value": 0.000175623717950657,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Log-transformed sender balance (9.9035) contributed towards a higher model fraud score.",
+                "importance_rank": 9
+            },
+            {
+                "feature": "transaction_hour",
+                "feature_name": "Transaction hour",
+                "feature_value": 14.0,
+                "formatted_value": "14:00 (simulated hour)",
+                "shap_value": 5.96378231421113e-05,
+                "absolute_shap_value": 5.96378231421113e-05,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Transaction hour (14:00 (simulated hour)) contributed towards a higher model fraud score.",
+                "importance_rank": 10
+            },
+            {
+                "feature": "type_TRANSFER",
+                "feature_name": "Transfer transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": -3.0472525395452976e-05,
+                "absolute_shap_value": 3.0472525395452976e-05,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Transfer transaction indicator (No) contributed towards a lower model fraud score.",
+                "importance_rank": 11
+            },
+            {
+                "feature": "type_PAYMENT",
+                "feature_name": "Payment transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 1.177797685159021e-06,
+                "absolute_shap_value": 1.177797685159021e-06,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Payment transaction indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 12
+            },
+            {
+                "feature": "zero_balance",
+                "feature_name": "Zero sender balance indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Zero sender balance indicator (No) had negligible contribution to this prediction.",
+                "importance_rank": 13
+            },
+            {
+                "feature": "log_amount",
+                "feature_name": "Log-transformed transaction amount",
+                "feature_value": 9.210440635681152,
+                "formatted_value": "9.2104",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Log-transformed transaction amount (9.2104) had negligible contribution to this prediction.",
+                "importance_rank": 14
+            },
+            {
+                "feature": "is_night",
+                "feature_name": "Night-time transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Night-time transaction indicator (No) had negligible contribution to this prediction.",
+                "importance_rank": 15
+            },
+            {
+                "feature": "type_DEBIT",
+                "feature_name": "Debit transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Debit transaction indicator (No) had negligible contribution to this prediction.",
+                "importance_rank": 16
+            }
+        ],
+        "business_rules": {
+            "summary": "No configured business risk rules were triggered. This does not establish that the transaction is safe.",
+            "triggered_rule_count": 0,
+            "business_rule_score": 0,
+            "rules": []
+        },
+        "hybrid_decision": {
+            "summary": "The hybrid risk engine assigned 0 machine learning points and 0 business rule points. The combined score before capping was 0. The final risk score was 0 out of 100, resulting in a LOW risk level and a simulated ALLOW decision.",
+            "ml_risk_points": 0,
+            "business_rule_points": 0,
+            "raw_risk_score": 0,
+            "risk_score": 0,
+            "risk_level": "LOW",
+            "decision": "ALLOW",
+            "recommendation": "Under the demonstration policy, this transaction would be allowed. This does not guarantee legitimacy.",
+            "reason_codes": [
+                "ML_LEGITIMATE",
+                "NO_BUSINESS_RULE_MATCH",
+                "POLICY_ALLOW"
+            ],
+            "score_is_probability": false,
+            "simulated_decision": true
+        },
+        "explanation_method": "DETERMINISTIC_PYTHON_AND_SHAP",
+        "generative_ai_used": false,
+        "score_calibrated": false,
+        "causal_explanation": false,
+        "production_ready": false,
+        "limitations": [
+            "This system is an educational fraud detection prototype.",
+            "Model scores are not calibrated fraud probabilities.",
+            "SHAP contributions explain model output, not causation.",
+            "Correlated features may share model contributions.",
+            "Business rules are demonstration policies.",
+            "Model classifications do not establish actual fraud.",
+            "Hybrid decisions are simulated and do not execute payments.",
+            "No transaction history or customer behaviour data is assessed."
+        ],
+        "human_readable_explanation": "===========================================================================\nFRAUDSHIELD AI 2.0 - TRANSACTION EXPLANATION\n===========================================================================\n\nTransaction ID: WATERFALL1005\nTransaction type: CASH_IN\nAmount: 10,000.00\n\n1. MACHINE LEARNING ASSESSMENT\nThe machine learning model produced a fraud score of 0.45133752, which is below the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as LEGITIMATE by the model. This classification does not guarantee safety.\n\n2. FEATURES INCREASING MODEL OUTPUT\n- Amount-to-balance ratio (0.5000) contributed towards a higher model fraud score.\n  SHAP contribution: +0.02232143 raw log-odds\n- Insufficient balance indicator (No) contributed towards a higher model fraud score.\n  SHAP contribution: +0.01134478 raw log-odds\n- Log-transformed sender balance (9.9035) contributed towards a higher model fraud score.\n  SHAP contribution: +0.00017562 raw log-odds\n\n3. FEATURES DECREASING MODEL OUTPUT\n- Expected remaining balance (30,000.00) contributed towards a lower model fraud score.\n  SHAP contribution: -0.12223399 raw log-odds\n- Balance depletion indicator (No) contributed towards a lower model fraud score.\n  SHAP contribution: -0.10294405 raw log-odds\n- Transaction amount (10,000.00) contributed towards a lower model fraud score.\n  SHAP contribution: -0.00143631 raw log-odds\n\n4. BUSINESS RULE ASSESSMENT\nNo configured business risk rules were triggered. This does not establish that the transaction is safe.\n\n5. HYBRID RISK DECISION\nThe hybrid risk engine assigned 0 machine learning points and 0 business rule points. The combined score before capping was 0. The final risk score was 0 out of 100, resulting in a LOW risk level and a simulated ALLOW decision.\n\n6. DEMONSTRATION RECOMMENDATION\nUnder the demonstration policy, this transaction would be allowed. This does not guarantee legitimacy.\n\n7. IMPORTANT LIMITATIONS\n- This system is an educational fraud detection prototype.\n- Model scores are not calibrated fraud probabilities.\n- SHAP contributions explain model output, not causation.\n- Correlated features may share model contributions.\n- Business rules are demonstration policies.\n- Model classifications do not establish actual fraud.\n- Hybrid decisions are simulated and do not execute payments.\n- No transaction history or customer behaviour data is assessed.\n===========================================================================",
+        "total_explanation_time_ms": 59.91609999909997,
+        "scenario": "Incoming Cash Transaction",
+        "synthetic_transaction": true,
+        "ground_truth_available": false
+    },
+    {
+        "formatter_version": "1.0.0",
+        "transaction_id": "WATERFALL1006",
+        "transaction": {
+            "transaction_id": "WATERFALL1006",
+            "step": 12,
+            "type": "TRANSFER",
+            "amount": 150000.0,
+            "oldbalanceOrg": 500000.0,
+            "oldbalanceDest": 20000.0
+        },
+        "model_prediction": {
+            "transaction_id": "WATERFALL1006",
+            "model_name": "XGBoost",
+            "model_version": "1.0.0",
+            "fraud_score": 0.4513375163078308,
+            "classification_threshold": 0.548647403717041,
+            "predicted_label": 0,
+            "predicted_class": "LEGITIMATE",
+            "threshold_margin": -0.0973098874092102,
+            "feature_count": 16,
+            "feature_generation_time_ms": 17.340700003842358,
+            "model_inference_time_ms": 3.667799996037502,
+            "total_prediction_time_ms": 21.021299995481968,
+            "score_calibrated": false,
+            "production_ready": false
+        },
+        "model_summary": "The machine learning model produced a fraud score of 0.45133752, which is below the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as LEGITIMATE by the model. This classification does not guarantee safety.",
+        "shap_summary": {
+            "output_space": "raw_log_odds",
+            "base_value": -6.132473208708689e-05,
+            "original_raw_margin": -0.19526785612106323,
+            "reconstructed_raw_margin": -0.1952678549787379,
+            "reconstructed_score": 0.45133756109741496,
+            "margin_reconstruction_error": 1.1423253454267979e-09,
+            "score_reconstruction_error": 4.478958415266021e-08,
+            "total_features": 16,
+            "increasing_feature_count": 5,
+            "decreasing_feature_count": 7,
+            "negligible_feature_count": 4
+        },
+        "top_increasing_features": [
+            {
+                "feature": "amount_balance_ratio",
+                "feature_name": "Amount-to-balance ratio",
+                "feature_value": 0.30000001192092896,
+                "formatted_value": "0.3000",
+                "shap_value": 0.022910960018634796,
+                "absolute_shap_value": 0.022910960018634796,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Amount-to-balance ratio (0.3000) contributed towards a higher model fraud score.",
+                "importance_rank": 3
+            },
+            {
+                "feature": "insufficient_balance",
+                "feature_name": "Insufficient balance indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.011388391256332397,
+                "absolute_shap_value": 0.011388391256332397,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Insufficient balance indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 4
+            },
+            {
+                "feature": "type_TRANSFER",
+                "feature_name": "Transfer transaction indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": 0.00037179281935095787,
+                "absolute_shap_value": 0.00037179281935095787,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Transfer transaction indicator (Yes) contributed towards a higher model fraud score.",
+                "importance_rank": 9
+            }
+        ],
+        "top_decreasing_features": [
+            {
+                "feature": "expected_balance",
+                "feature_name": "Expected remaining balance",
+                "feature_value": 350000.0,
+                "formatted_value": "350,000.00",
+                "shap_value": -0.11988028883934021,
+                "absolute_shap_value": 0.11988028883934021,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Expected remaining balance (350,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 1
+            },
+            {
+                "feature": "balance_depletion",
+                "feature_name": "Balance depletion indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": -0.10275909304618835,
+                "absolute_shap_value": 0.10275909304618835,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Balance depletion indicator (No) contributed towards a lower model fraud score.",
+                "importance_rank": 2
+            },
+            {
+                "feature": "amount",
+                "feature_name": "Transaction amount",
+                "feature_value": 150000.0,
+                "formatted_value": "150,000.00",
+                "shap_value": -0.00489457044750452,
+                "absolute_shap_value": 0.00489457044750452,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Transaction amount (150,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 5
+            }
+        ],
+        "all_feature_contributions": [
+            {
+                "feature": "expected_balance",
+                "feature_name": "Expected remaining balance",
+                "feature_value": 350000.0,
+                "formatted_value": "350,000.00",
+                "shap_value": -0.11988028883934021,
+                "absolute_shap_value": 0.11988028883934021,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Expected remaining balance (350,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 1
+            },
+            {
+                "feature": "balance_depletion",
+                "feature_name": "Balance depletion indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": -0.10275909304618835,
+                "absolute_shap_value": 0.10275909304618835,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Balance depletion indicator (No) contributed towards a lower model fraud score.",
+                "importance_rank": 2
+            },
+            {
+                "feature": "amount_balance_ratio",
+                "feature_name": "Amount-to-balance ratio",
+                "feature_value": 0.30000001192092896,
+                "formatted_value": "0.3000",
+                "shap_value": 0.022910960018634796,
+                "absolute_shap_value": 0.022910960018634796,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Amount-to-balance ratio (0.3000) contributed towards a higher model fraud score.",
+                "importance_rank": 3
+            },
+            {
+                "feature": "insufficient_balance",
+                "feature_name": "Insufficient balance indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.011388391256332397,
+                "absolute_shap_value": 0.011388391256332397,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Insufficient balance indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 4
+            },
+            {
+                "feature": "amount",
+                "feature_name": "Transaction amount",
+                "feature_value": 150000.0,
+                "formatted_value": "150,000.00",
+                "shap_value": -0.00489457044750452,
+                "absolute_shap_value": 0.00489457044750452,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Transaction amount (150,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 5
+            },
+            {
+                "feature": "oldbalanceOrg",
+                "feature_name": "Sender's available balance",
+                "feature_value": 500000.0,
+                "formatted_value": "500,000.00",
+                "shap_value": -0.0009432230144739151,
+                "absolute_shap_value": 0.0009432230144739151,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Sender's available balance (500,000.00) contributed towards a lower model fraud score.",
+                "importance_rank": 6
+            },
+            {
+                "feature": "type_CASH_OUT",
+                "feature_name": "Cash-out transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": -0.000803450879175216,
+                "absolute_shap_value": 0.000803450879175216,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Cash-out transaction indicator (No) contributed towards a lower model fraud score.",
+                "importance_rank": 7
+            },
+            {
+                "feature": "transaction_hour",
+                "feature_name": "Transaction hour",
+                "feature_value": 11.0,
+                "formatted_value": "11:00 (simulated hour)",
+                "shap_value": -0.0005479732644744217,
+                "absolute_shap_value": 0.0005479732644744217,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Transaction hour (11:00 (simulated hour)) contributed towards a lower model fraud score.",
+                "importance_rank": 8
+            },
+            {
+                "feature": "type_TRANSFER",
+                "feature_name": "Transfer transaction indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": 0.00037179281935095787,
+                "absolute_shap_value": 0.00037179281935095787,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Transfer transaction indicator (Yes) contributed towards a higher model fraud score.",
+                "importance_rank": 9
+            },
+            {
+                "feature": "log_balance",
+                "feature_name": "Log-transformed sender balance",
+                "feature_value": 13.12236499786377,
+                "formatted_value": "13.1224",
+                "shap_value": -5.2949741075281054e-05,
+                "absolute_shap_value": 5.2949741075281054e-05,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Log-transformed sender balance (13.1224) contributed towards a lower model fraud score.",
+                "importance_rank": 10
+            },
+            {
+                "feature": "type_CASH_IN",
+                "feature_name": "Cash-in transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 2.6970935778081184e-06,
+                "absolute_shap_value": 2.6970935778081184e-06,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Cash-in transaction indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 11
+            },
+            {
+                "feature": "type_PAYMENT",
+                "feature_name": "Payment transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 1.177797685159021e-06,
+                "absolute_shap_value": 1.177797685159021e-06,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Payment transaction indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 12
+            },
+            {
+                "feature": "zero_balance",
+                "feature_name": "Zero sender balance indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Zero sender balance indicator (No) had negligible contribution to this prediction.",
+                "importance_rank": 13
+            },
+            {
+                "feature": "log_amount",
+                "feature_name": "Log-transformed transaction amount",
+                "feature_value": 11.918396949768066,
+                "formatted_value": "11.9184",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Log-transformed transaction amount (11.9184) had negligible contribution to this prediction.",
+                "importance_rank": 14
+            },
+            {
+                "feature": "is_night",
+                "feature_name": "Night-time transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Night-time transaction indicator (No) had negligible contribution to this prediction.",
+                "importance_rank": 15
+            },
+            {
+                "feature": "type_DEBIT",
+                "feature_name": "Debit transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Debit transaction indicator (No) had negligible contribution to this prediction.",
+                "importance_rank": 16
+            }
+        ],
+        "business_rules": {
+            "summary": "1 business risk rule(s) were triggered. The combined business rule score was 20 out of 100. Overlapping rules were not counted multiple times.",
+            "triggered_rule_count": 1,
+            "business_rule_score": 20,
+            "rules": [
+                {
+                    "rule_id": "BR001",
+                    "rule_name": "HIGH_VALUE_TRANSACTION",
+                    "severity": "MEDIUM",
+                    "reason": "Outgoing transaction amount 150,000.00 meets or exceeds the configured high-value limit of 100,000.00.",
+                    "configured_points": 20,
+                    "counted_points": 20,
+                    "counted_in_score": true,
+                    "scoring_group": "AMOUNT",
+                    "description": "Outgoing transaction amount 150,000.00 meets or exceeds the configured high-value limit of 100,000.00. This rule contributed 20 points to the business rule score."
+                }
+            ]
+        },
+        "hybrid_decision": {
+            "summary": "The hybrid risk engine assigned 0 machine learning points and 20 business rule points. The combined score before capping was 20. The final risk score was 20 out of 100, resulting in a LOW risk level and a simulated ALLOW decision.",
+            "ml_risk_points": 0,
+            "business_rule_points": 20,
+            "raw_risk_score": 20,
+            "risk_score": 20,
+            "risk_level": "LOW",
+            "decision": "ALLOW",
+            "recommendation": "Under the demonstration policy, this transaction would be allowed. This does not guarantee legitimacy.",
+            "reason_codes": [
+                "ML_LEGITIMATE",
+                "BR001",
+                "POLICY_ALLOW"
+            ],
+            "score_is_probability": false,
+            "simulated_decision": true
+        },
+        "explanation_method": "DETERMINISTIC_PYTHON_AND_SHAP",
+        "generative_ai_used": false,
+        "score_calibrated": false,
+        "causal_explanation": false,
+        "production_ready": false,
+        "limitations": [
+            "This system is an educational fraud detection prototype.",
+            "Model scores are not calibrated fraud probabilities.",
+            "SHAP contributions explain model output, not causation.",
+            "Correlated features may share model contributions.",
+            "Business rules are demonstration policies.",
+            "Model classifications do not establish actual fraud.",
+            "Hybrid decisions are simulated and do not execute payments.",
+            "No transaction history or customer behaviour data is assessed."
+        ],
+        "human_readable_explanation": "===========================================================================\nFRAUDSHIELD AI 2.0 - TRANSACTION EXPLANATION\n===========================================================================\n\nTransaction ID: WATERFALL1006\nTransaction type: TRANSFER\nAmount: 150,000.00\n\n1. MACHINE LEARNING ASSESSMENT\nThe machine learning model produced a fraud score of 0.45133752, which is below the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as LEGITIMATE by the model. This classification does not guarantee safety.\n\n2. FEATURES INCREASING MODEL OUTPUT\n- Amount-to-balance ratio (0.3000) contributed towards a higher model fraud score.\n  SHAP contribution: +0.02291096 raw log-odds\n- Insufficient balance indicator (No) contributed towards a higher model fraud score.\n  SHAP contribution: +0.01138839 raw log-odds\n- Transfer transaction indicator (Yes) contributed towards a higher model fraud score.\n  SHAP contribution: +0.00037179 raw log-odds\n\n3. FEATURES DECREASING MODEL OUTPUT\n- Expected remaining balance (350,000.00) contributed towards a lower model fraud score.\n  SHAP contribution: -0.11988029 raw log-odds\n- Balance depletion indicator (No) contributed towards a lower model fraud score.\n  SHAP contribution: -0.10275909 raw log-odds\n- Transaction amount (150,000.00) contributed towards a lower model fraud score.\n  SHAP contribution: -0.00489457 raw log-odds\n\n4. BUSINESS RULE ASSESSMENT\n1 business risk rule(s) were triggered. The combined business rule score was 20 out of 100. Overlapping rules were not counted multiple times.\n- BR001: Outgoing transaction amount 150,000.00 meets or exceeds the configured high-value limit of 100,000.00. This rule contributed 20 points to the business rule score.\n\n5. HYBRID RISK DECISION\nThe hybrid risk engine assigned 0 machine learning points and 20 business rule points. The combined score before capping was 20. The final risk score was 20 out of 100, resulting in a LOW risk level and a simulated ALLOW decision.\n\n6. DEMONSTRATION RECOMMENDATION\nUnder the demonstration policy, this transaction would be allowed. This does not guarantee legitimacy.\n\n7. IMPORTANT LIMITATIONS\n- This system is an educational fraud detection prototype.\n- Model scores are not calibrated fraud probabilities.\n- SHAP contributions explain model output, not causation.\n- Correlated features may share model contributions.\n- Business rules are demonstration policies.\n- Model classifications do not establish actual fraud.\n- Hybrid decisions are simulated and do not execute payments.\n- No transaction history or customer behaviour data is assessed.\n===========================================================================",
+        "total_explanation_time_ms": 56.02829999406822,
+        "scenario": "High Value Transfer",
+        "synthetic_transaction": true,
+        "ground_truth_available": false
+    },
+    {
+        "formatter_version": "1.0.0",
+        "transaction_id": "WATERFALL1007",
+        "transaction": {
+            "transaction_id": "WATERFALL1007",
+            "step": 24,
+            "type": "CASH_OUT",
+            "amount": 0.0,
+            "oldbalanceOrg": 0.0,
+            "oldbalanceDest": 20000.0
+        },
+        "model_prediction": {
+            "transaction_id": "WATERFALL1007",
+            "model_name": "XGBoost",
+            "model_version": "1.0.0",
+            "fraud_score": 0.5486150979995728,
+            "classification_threshold": 0.548647403717041,
+            "predicted_label": 0,
+            "predicted_class": "LEGITIMATE",
+            "threshold_margin": -3.230571746826172e-05,
+            "feature_count": 16,
+            "feature_generation_time_ms": 17.844300004071556,
+            "model_inference_time_ms": 4.189899998891633,
+            "total_prediction_time_ms": 22.047499995096587,
+            "score_calibrated": false,
+            "production_ready": false
+        },
+        "model_summary": "The machine learning model produced a fraud score of 0.54861510, which is below the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as LEGITIMATE by the model. This classification does not guarantee safety.",
+        "shap_summary": {
+            "output_space": "raw_log_odds",
+            "base_value": -6.132473208708689e-05,
+            "original_raw_margin": 0.19507667422294617,
+            "reconstructed_raw_margin": 0.19507668196808936,
+            "reconstructed_score": 0.5486150979136468,
+            "margin_reconstruction_error": 7.745143193460535e-09,
+            "score_reconstruction_error": 8.592593303546892e-11,
+            "total_features": 16,
+            "increasing_feature_count": 10,
+            "decreasing_feature_count": 2,
+            "negligible_feature_count": 4
+        },
+        "top_increasing_features": [
+            {
+                "feature": "amount",
+                "feature_name": "Transaction amount",
+                "feature_value": 0.0,
+                "formatted_value": "0.00",
+                "shap_value": 0.08013105392456055,
+                "absolute_shap_value": 0.08013105392456055,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Transaction amount (0.00) contributed towards a higher model fraud score.",
+                "importance_rank": 1
+            },
+            {
+                "feature": "amount_balance_ratio",
+                "feature_name": "Amount-to-balance ratio",
+                "feature_value": 0.0,
+                "formatted_value": "0.0000",
+                "shap_value": 0.054697953164577484,
+                "absolute_shap_value": 0.054697953164577484,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Amount-to-balance ratio (0.0000) contributed towards a higher model fraud score.",
+                "importance_rank": 3
+            },
+            {
+                "feature": "type_CASH_OUT",
+                "feature_name": "Cash-out transaction indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": 0.05245855450630188,
+                "absolute_shap_value": 0.05245855450630188,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Cash-out transaction indicator (Yes) contributed towards a higher model fraud score.",
+                "importance_rank": 4
+            }
+        ],
+        "top_decreasing_features": [
+            {
+                "feature": "balance_depletion",
+                "feature_name": "Balance depletion indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": -0.06152062118053436,
+                "absolute_shap_value": 0.06152062118053436,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Balance depletion indicator (No) contributed towards a lower model fraud score.",
+                "importance_rank": 2
+            },
+            {
+                "feature": "type_TRANSFER",
+                "feature_name": "Transfer transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": -0.0002789173158816993,
+                "absolute_shap_value": 0.0002789173158816993,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Transfer transaction indicator (No) contributed towards a lower model fraud score.",
+                "importance_rank": 8
+            }
+        ],
+        "all_feature_contributions": [
+            {
+                "feature": "amount",
+                "feature_name": "Transaction amount",
+                "feature_value": 0.0,
+                "formatted_value": "0.00",
+                "shap_value": 0.08013105392456055,
+                "absolute_shap_value": 0.08013105392456055,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Transaction amount (0.00) contributed towards a higher model fraud score.",
+                "importance_rank": 1
+            },
+            {
+                "feature": "balance_depletion",
+                "feature_name": "Balance depletion indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": -0.06152062118053436,
+                "absolute_shap_value": 0.06152062118053436,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Balance depletion indicator (No) contributed towards a lower model fraud score.",
+                "importance_rank": 2
+            },
+            {
+                "feature": "amount_balance_ratio",
+                "feature_name": "Amount-to-balance ratio",
+                "feature_value": 0.0,
+                "formatted_value": "0.0000",
+                "shap_value": 0.054697953164577484,
+                "absolute_shap_value": 0.054697953164577484,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Amount-to-balance ratio (0.0000) contributed towards a higher model fraud score.",
+                "importance_rank": 3
+            },
+            {
+                "feature": "type_CASH_OUT",
+                "feature_name": "Cash-out transaction indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": 0.05245855450630188,
+                "absolute_shap_value": 0.05245855450630188,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Cash-out transaction indicator (Yes) contributed towards a higher model fraud score.",
+                "importance_rank": 4
+            },
+            {
+                "feature": "expected_balance",
+                "feature_name": "Expected remaining balance",
+                "feature_value": 0.0,
+                "formatted_value": "0.00",
+                "shap_value": 0.045122090727090836,
+                "absolute_shap_value": 0.045122090727090836,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Expected remaining balance (0.00) contributed towards a higher model fraud score.",
+                "importance_rank": 5
+            },
+            {
+                "feature": "insufficient_balance",
+                "feature_name": "Insufficient balance indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.017970606684684753,
+                "absolute_shap_value": 0.017970606684684753,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Insufficient balance indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 6
+            },
+            {
+                "feature": "oldbalanceOrg",
+                "feature_name": "Sender's available balance",
+                "feature_value": 0.0,
+                "formatted_value": "0.00",
+                "shap_value": 0.0061307381838560104,
+                "absolute_shap_value": 0.0061307381838560104,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Sender's available balance (0.00) contributed towards a higher model fraud score.",
+                "importance_rank": 7
+            },
+            {
+                "feature": "type_TRANSFER",
+                "feature_name": "Transfer transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": -0.0002789173158816993,
+                "absolute_shap_value": 0.0002789173158816993,
+                "direction": "DECREASES_MODEL_OUTPUT",
+                "description": "Transfer transaction indicator (No) contributed towards a lower model fraud score.",
+                "importance_rank": 8
+            },
+            {
+                "feature": "transaction_hour",
+                "feature_name": "Transaction hour",
+                "feature_value": 23.0,
+                "formatted_value": "23:00 (simulated hour)",
+                "shap_value": 0.0002470033650752157,
+                "absolute_shap_value": 0.0002470033650752157,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Transaction hour (23:00 (simulated hour)) contributed towards a higher model fraud score.",
+                "importance_rank": 9
+            },
+            {
+                "feature": "log_balance",
+                "feature_name": "Log-transformed sender balance",
+                "feature_value": 0.0,
+                "formatted_value": "0.0000",
+                "shap_value": 0.000175623717950657,
+                "absolute_shap_value": 0.000175623717950657,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Log-transformed sender balance (0.0000) contributed towards a higher model fraud score.",
+                "importance_rank": 10
+            },
+            {
+                "feature": "type_PAYMENT",
+                "feature_name": "Payment transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 3.0209403121261857e-06,
+                "absolute_shap_value": 3.0209403121261857e-06,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Payment transaction indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 11
+            },
+            {
+                "feature": "type_CASH_IN",
+                "feature_name": "Cash-in transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 8.999821830002475e-07,
+                "absolute_shap_value": 8.999821830002475e-07,
+                "direction": "INCREASES_MODEL_OUTPUT",
+                "description": "Cash-in transaction indicator (No) contributed towards a higher model fraud score.",
+                "importance_rank": 12
+            },
+            {
+                "feature": "zero_balance",
+                "feature_name": "Zero sender balance indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Zero sender balance indicator (Yes) had negligible contribution to this prediction.",
+                "importance_rank": 13
+            },
+            {
+                "feature": "log_amount",
+                "feature_name": "Log-transformed transaction amount",
+                "feature_value": 0.0,
+                "formatted_value": "0.0000",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Log-transformed transaction amount (0.0000) had negligible contribution to this prediction.",
+                "importance_rank": 14
+            },
+            {
+                "feature": "is_night",
+                "feature_name": "Night-time transaction indicator",
+                "feature_value": 1.0,
+                "formatted_value": "Yes",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Night-time transaction indicator (Yes) had negligible contribution to this prediction.",
+                "importance_rank": 15
+            },
+            {
+                "feature": "type_DEBIT",
+                "feature_name": "Debit transaction indicator",
+                "feature_value": 0.0,
+                "formatted_value": "No",
+                "shap_value": 0.0,
+                "absolute_shap_value": 0.0,
+                "direction": "NEGLIGIBLE_CONTRIBUTION",
+                "description": "Debit transaction indicator (No) had negligible contribution to this prediction.",
+                "importance_rank": 16
+            }
+        ],
+        "business_rules": {
+            "summary": "No configured business risk rules were triggered. This does not establish that the transaction is safe.",
+            "triggered_rule_count": 0,
+            "business_rule_score": 0,
+            "rules": []
+        },
+        "hybrid_decision": {
+            "summary": "The hybrid risk engine assigned 0 machine learning points and 0 business rule points. The combined score before capping was 0. The final risk score was 0 out of 100, resulting in a LOW risk level and a simulated ALLOW decision.",
+            "ml_risk_points": 0,
+            "business_rule_points": 0,
+            "raw_risk_score": 0,
+            "risk_score": 0,
+            "risk_level": "LOW",
+            "decision": "ALLOW",
+            "recommendation": "Under the demonstration policy, this transaction would be allowed. This does not guarantee legitimacy.",
+            "reason_codes": [
+                "ML_LEGITIMATE",
+                "NO_BUSINESS_RULE_MATCH",
+                "POLICY_ALLOW"
+            ],
+            "score_is_probability": false,
+            "simulated_decision": true
+        },
+        "explanation_method": "DETERMINISTIC_PYTHON_AND_SHAP",
+        "generative_ai_used": false,
+        "score_calibrated": false,
+        "causal_explanation": false,
+        "production_ready": false,
+        "limitations": [
+            "This system is an educational fraud detection prototype.",
+            "Model scores are not calibrated fraud probabilities.",
+            "SHAP contributions explain model output, not causation.",
+            "Correlated features may share model contributions.",
+            "Business rules are demonstration policies.",
+            "Model classifications do not establish actual fraud.",
+            "Hybrid decisions are simulated and do not execute payments.",
+            "No transaction history or customer behaviour data is assessed."
+        ],
+        "human_readable_explanation": "===========================================================================\nFRAUDSHIELD AI 2.0 - TRANSACTION EXPLANATION\n===========================================================================\n\nTransaction ID: WATERFALL1007\nTransaction type: CASH_OUT\nAmount: 0.00\n\n1. MACHINE LEARNING ASSESSMENT\nThe machine learning model produced a fraud score of 0.54861510, which is below the frozen classification threshold of 0.54864740. Therefore, the transaction was classified as LEGITIMATE by the model. This classification does not guarantee safety.\n\n2. FEATURES INCREASING MODEL OUTPUT\n- Transaction amount (0.00) contributed towards a higher model fraud score.\n  SHAP contribution: +0.08013105 raw log-odds\n- Amount-to-balance ratio (0.0000) contributed towards a higher model fraud score.\n  SHAP contribution: +0.05469795 raw log-odds\n- Cash-out transaction indicator (Yes) contributed towards a higher model fraud score.\n  SHAP contribution: +0.05245855 raw log-odds\n\n3. FEATURES DECREASING MODEL OUTPUT\n- Balance depletion indicator (No) contributed towards a lower model fraud score.\n  SHAP contribution: -0.06152062 raw log-odds\n- Transfer transaction indicator (No) contributed towards a lower model fraud score.\n  SHAP contribution: -0.00027892 raw log-odds\n\n4. BUSINESS RULE ASSESSMENT\nNo configured business risk rules were triggered. This does not establish that the transaction is safe.\n\n5. HYBRID RISK DECISION\nThe hybrid risk engine assigned 0 machine learning points and 0 business rule points. The combined score before capping was 0. The final risk score was 0 out of 100, resulting in a LOW risk level and a simulated ALLOW decision.\n\n6. DEMONSTRATION RECOMMENDATION\nUnder the demonstration policy, this transaction would be allowed. This does not guarantee legitimacy.\n\n7. IMPORTANT LIMITATIONS\n- This system is an educational fraud detection prototype.\n- Model scores are not calibrated fraud probabilities.\n- SHAP contributions explain model output, not causation.\n- Correlated features may share model contributions.\n- Business rules are demonstration policies.\n- Model classifications do not establish actual fraud.\n- Hybrid decisions are simulated and do not execute payments.\n- No transaction history or customer behaviour data is assessed.\n===========================================================================",
+        "total_explanation_time_ms": 53.3549999963725,
+        "scenario": "Zero Value Cash Out",
+        "synthetic_transaction": true,
+        "ground_truth_available": false
+    }
+]

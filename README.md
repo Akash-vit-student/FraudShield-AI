@@ -620,3 +620,135 @@ probability. Automated test success does not establish real-world
 fraud detection accuracy.
 
 The system is not intended for production payment processing.
+
+---
+
+## Day 11: Explainable AI (XAI) Using SHAP
+
+### Overview
+
+FraudShield AI 2.0 integrates Explainable Artificial
+Intelligence using SHAP (SHapley Additive exPlanations)
+to explain the predictions of the frozen XGBoost model.
+
+The explainability module helps users understand which
+transaction features increase or decrease the model output.
+
+### Implemented Features
+
+- SHAP compatibility verification.
+- Transaction-level model explanations.
+- Feature contribution analysis.
+- Positive and negative feature contributions.
+- SHAP feature importance analysis.
+- SHAP waterfall visualizations.
+- Raw log-odds reconstruction.
+- Model score reconstruction verification.
+- Human-readable fraud explanations.
+- Business rule explanations.
+- Hybrid risk decision explanations.
+- Structured explanation output for future API integration.
+
+### Explainability Architecture
+
+Transaction Input
+    |
+    v
+Transaction Validation
+    |
+    v
+Feature Engineering
+    |
+    v
+Frozen XGBoost Model
+    |
+    v
+SHAP Explainability Engine
+    |
+    v
+Feature Contribution Analysis
+    |
+    v
+Human-Readable Explanation
+    |
+    v
+Explainable Fraud Assessment
+
+### Implementation Files
+
+| File | Purpose |
+|------|---------|
+| src/verify_shap.py | SHAP compatibility verification |
+| src/explainability.py | Transaction-level SHAP explanations |
+| src/analyze_shap.py | Feature contribution analysis |
+| src/visualize_shap.py | SHAP waterfall visualizations |
+| src/explanation_formatter.py | Human-readable explanations |
+| tests/test_explainability.py | Explainability automated tests |
+| tests/test_explanation_formatter.py | Explanation formatter tests |
+
+### Model Integrity
+
+The selected XGBoost model remains frozen.
+
+- Model retraining: Not performed.
+- Classification threshold modification: Not performed.
+- Feature engineering modification: Not performed.
+- Number of model features: 16.
+- Classification threshold: 0.548647403717041.
+- Prediction iteration range: [0, 2).
+
+### Automated Testing Results
+
+| Metric | Result |
+|--------|--------|
+| Total automated tests | 509 |
+| Passed | 509 |
+| Failed | 0 |
+| Errors | 0 |
+| Test pass rate | 100% |
+
+The automated tests verify software functionality,
+model integrity, explanation consistency, input validation
+and regression behaviour.
+
+### Run Explainability Modules
+
+Activate the model-compatible virtual environment
+before executing the following commands.
+
+```bash
+python -m src.verify_shap
+python -m src.explainability
+python -m src.analyze_shap
+python -m src.visualize_shap
+python -m src.explanation_formatter
+```
+
+### Run Automated Tests
+
+```bash
+python -m pytest tests/ -q
+```
+
+### Documentation
+
+[Explainable AI Report](reports/Explainable_AI_Report.md)
+
+### Important Limitations
+
+- SHAP explains model output, not causation.
+- Model scores are not calibrated fraud probabilities.
+- Correlated features may share model contributions.
+- Model predictions do not establish actual fraud.
+- Business rules are demonstration policies.
+- Hybrid risk decisions are simulated.
+- No real payment processing is performed.
+- Automated test success does not establish real-world
+  fraud detection performance.
+- Production readiness has not been established.
+
+### Next Development Phase
+
+Generative AI Fraud Analyst integration using Gemini,
+with grounded explanations based on model predictions,
+SHAP contributions and business rule assessments.
